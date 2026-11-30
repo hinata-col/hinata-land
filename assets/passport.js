@@ -59,8 +59,7 @@ function renderEditor() {
   }
   $('#edWho').innerHTML = who;
   $('#edVis').innerHTML = '<div class="pills"><button type="button" class="btn" data-act="pub" aria-pressed="' + !!l.isPublic + '">公開在遊客推薦</button><button type="button" class="btn" data-act="priv" aria-pressed="' + !l.isPublic + '">不公開，拿到連結才看得到</button></div>'
-    + '<div class="tagpick"><span class="tplabel">標籤<small>最多 3 個，別人在遊客推薦比較好找到</small></span><div class="pills">'
-    + LTAGS.map((t) => '<button type="button" class="btn tpb" data-act="tag" data-arg="' + t + '" aria-pressed="' + ((l.tags || []).indexOf(t) >= 0) + '">#' + t + '</button>').join('') + '</div></div>';
+    + '';
   $('#edHead').innerHTML = '<div class="ed-top"><span style="font-size:14px;font-weight:900">清單內容（' + l.items.length + ' 集）</span><button type="button" class="btn" data-act="sortEp">依集數排序</button></div>';
   $('#edItems').innerHTML = itemsHtml(l);
   $('#edShare').innerHTML = '<label class="share">分享連結<input type="text" value="' + esc(shareLink(l.id)) + '" readonly></label><div class="ed-acts">'

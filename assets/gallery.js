@@ -15,7 +15,6 @@ function card(l) {
   return '<div class="card gcard" style="background:' + (mine ? '#FFF1C2' : '#FFFFFF') + '">'
     + (mine ? '<span class="gbadge">你的清單</span>' : '')
     + '<h3 class="hd">' + esc(l.name) + '</h3><div style="font-size:13px;font-weight:700">' + esc(l.nick === '匿名おひさま' ? 'おひさま' : (l.nick || '')) + '　·　' + items.length + ' 集　·　★ ' + favN(l) + ' 人收藏</div>'
-    + '<div class="gchips">' + (l.tags || []).map((t) => '<button type="button" class="chip gchip" style="' + tagStyle(t) + '" data-act="tag" data-arg="' + esc(t) + '">#' + esc(t) + '</button>').join('') + '</div>'
     + '<div class="gprev">' + prev.map((e) => '<div><b class="hd">' + esc(epLabel(e)) + '</b>' + esc(titleOf(e)) + '</div>').join('')
     + (items.length > 3 ? '<div class="note">還有 ' + (items.length - 3) + ' 集…</div>' : '') + '</div>'
     + '<div class="gacts"><a class="btn pri" href="/list?l=' + esc(l.id) + '">看這份清單</a>'
@@ -24,8 +23,6 @@ function card(l) {
 }
 
 function render() {
-  $('#gtags').innerHTML = '<button type="button" class="btn tpb" data-act="tag" data-arg="" aria-pressed="' + !G.tag + '">全部</button>'
-    + LTAGS.map((t) => '<button type="button" class="btn tpb" data-act="tag" data-arg="' + t + '" aria-pressed="' + (G.tag === t) + '">#' + t + '</button>').join('');
   const q = G.q.trim().toLowerCase();
   let gl = pool.filter((l) => (!G.tag || (l.tags || []).indexOf(G.tag) >= 0) && (!q || (l.name + (l.nick || '') + (l.tags || []).join('')).toLowerCase().indexOf(q) >= 0));
   gl = gl.sort((x, y) => G.sort === '最新' ? tsOf(y.upd) - tsOf(x.upd) : (favN(y) - favN(x)) || (tsOf(y.upd) - tsOf(x.upd)));
