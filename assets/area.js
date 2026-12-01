@@ -1,6 +1,6 @@
 // 園區頁（平假名推／在日向坂相會／まだひな 共用）
 import {
-  S, AREAS, AREA_PREFIX, setting, init, dataReady, onChange, header, footer, esc, $, bind, toast, titleOf, epLabel,
+  S, AREAS, OPEN, AREA_PREFIX, setting, init, dataReady, onChange, header, footer, esc, $, bind, toast, titleOf, epLabel,
   setSeen, loadStats, likesOf, addsOf, cmtsOf, toggleLike, toggleInList, createList,
   loadComments, loadAllComments, addComment, setNote, deleteComment, openReport, openNick
 } from './app.js';
@@ -28,6 +28,27 @@ const TEXT = {
     p2: '本篇企劃的延伸和幕後，熱門企劃會回鍋做好幾彈。',
     p3: '全部集數一路排下來，可以搜尋標題，邊追邊勾選自己看過的集數。',
     lead: (n, sp) => '「まだまだ！日向坂で会いましょう」全 ' + n + ' 回。搜尋標題、篩選系列，順便記下自己看到哪裡。'
+  },
+  C: {
+    watch: '日向坂46 的衍生節目。Season 1 是成員化身記者採訪來賓，Season 2 改成成員輪流發表自己的興趣。集數接續編號（Season 2 第 1 回是 #49）。',
+    statLabel: (last) => '全部集數（' + last + ' 完結）',
+    p2: '解謎、桌上遊戲、小眾運動等，成員們推薦自己的興趣。',
+    p3: '全部集數一路排下來，可以搜尋標題，邊追邊勾選自己看過的集數。',
+    lead: (n, sp) => '「ひなちょい」全 ' + n + ' 回。搜尋標題、篩選系列，順便記下自己看到哪裡。'
+  },
+  B: {
+    watch: '2019 年播出的日向坂46 冠名綜藝，每集由幾位成員挑戰各種企劃。',
+    statLabel: (last) => '全部集數（' + last + ' 完結）',
+    p2: '各種企劃的整理。',
+    p3: '全部集數一路排下來，可以搜尋標題，邊追邊勾選自己看過的集數。',
+    lead: (n, sp) => '「HINABINGO!」全 ' + n + ' 回。搜尋標題，順便記下自己看到哪裡。'
+  },
+  K: {
+    watch: '2017–2018 年播出，欅坂46、けやき坂46 的冠名綜藝。',
+    statLabel: (last) => '全部集數（' + last + ' 完結）',
+    p2: '各種企劃的整理。',
+    p3: '全部集數一路排下來，可以搜尋標題，邊追邊勾選自己看過的集數。',
+    lead: (n, sp) => '「KEYABINGO!」全 ' + n + ' 回。搜尋標題，順便記下自己看到哪裡。'
   }
 }[AREA];
 
@@ -76,10 +97,20 @@ function renderHero() {
     ? '<h1 class="hd arname hiraname" aria-label="平假名推"><span style="color:#F2569C">平</span><span style="color:#8A63DE">假</span><span style="color:#3A8CEB">名</span><span style="color:#F2569C">推</span></h1>'
     : '<h1 class="hd arname">' + esc(A.name) + '</h1>';
   const sp = ALL.filter((e) => e.n % 1 !== 0).length;
-  $('#top').innerHTML = '<div style="flex:1 1 480px;min-width:0"><div class="arhead"><img class="arlogo" src="' + A.logo + '" alt="' + esc(A.jp) + ' 節目 LOGO"><div>' + nameHtml + '<div class="arjp" lang="ja">' + esc(A.jp) + '</div></div></div>'
+  $('#top').innerHTML = '<div style="flex:1 1 480px;min-width:0"><div class="arhead">' + (A.logo ? '<img class="arlogo" src="' + A.logo + '" alt="' + esc(A.jp) + ' 節目 LOGO">' : '') + '<div>' + nameHtml + '<div class="arjp" lang="ja">' + esc(A.jp) + '</div></div></div>'
     + '<div class="watch">' + esc(TEXT.watch) + '</div></div>'
     + '<div class="stats"><div class="card stat" style="background:#FFB3AB"><span class="statnum hd" style="display:block;font-size:40px;font-weight:900;line-height:1.1">' + maxN + '</span><span class="statlab">' + esc(TEXT.statLabel(lastDate)) + '</span></div>'
     + '<div class="card stat" style="background:#A8EBE2"><span class="statnum hd" style="display:block;font-size:40px;font-weight:900;line-height:1.1">' + SER.length + '</span><span class="statlab">主題園區</span></div></div>';
+  if (A.gated) {
+    // 新節目：每集長度和上下集的說法不一定適用，系列還沒整理時先收起「依系列挑」
+    const first = document.querySelector('#paths .path p'); if (first) { first.textContent = '從大家按讚最多的集數挑一集。'; }
+    if (!SER.length) {
+      const sp = document.querySelector('a.path[href="#series"]'); if (sp) { sp.style.display = 'none'; }
+      const ss = document.getElementById('series'); if (ss) { ss.style.display = 'none'; }
+      const sn = document.querySelector('.ghs a[href="#series"]'); if (sn) { sn.style.display = 'none'; }
+      const st = document.querySelectorAll('#top .stats .stat')[1]; if (st) { st.style.display = 'none'; }
+    }
+  }
   $('#p2').textContent = TEXT.p2;
   $('#p3').textContent = TEXT.p3;
   $('#lead').textContent = TEXT.lead(ALL.length, sp);
@@ -266,6 +297,14 @@ async function main() {
   header('area', AREA); footer();
   if (AREA === 'R') { document.querySelector('.page').classList.add('hira'); }
   await dataReady();
+  // 還沒開放的新園區：一般訪客只看到說明；站長加上 ?preview=1 可以先檢查頁面
+  if (A.gated && OPEN.indexOf(AREA) < 0 && new URLSearchParams(location.search).get('preview') !== '1') {
+    document.title = '尚未開放 · 日向坂樂園';
+    $('#top').innerHTML = '<div style="flex:1 1 480px;min-width:0"><h1 class="hd arname">這個園區還在整理中</h1><div class="watch">資料整理好之後就會開放，先回大門看看其他園區吧。</div><div class="pills" style="margin-top:14px"><a class="btn pri" href="/">回樂園大門</a></div></div>';
+    const gs = document.querySelector('.ghs'); if (gs) { gs.style.display = 'none'; }
+    ['paths', 'must', 'series', 'all', 'stk'].forEach((id) => { const n = document.getElementById(id); if (n) { n.style.display = 'none'; } });
+    return;
+  }
   prepare(); renderHero(); renderSeries(); renderFilters(); renderAll();
   init().then(() => { renderAll(); onChange(renderAll); loadStats(AREA); });
 

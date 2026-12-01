@@ -70,7 +70,7 @@ service cloud.firestore {
     // 各園區的讚、收藏數、留言數
     match /stats/{area} {
       allow read: if true;
-      allow create: if signedIn() && area in ['R', 'H', 'M']
+      allow create: if signedIn() && area in ['R', 'H', 'M', 'C', 'B', 'K']
         && request.resource.data.keys().hasOnly(['likes', 'adds', 'cmts', 'last'])
         && request.resource.data.likes.size() == 0
         && request.resource.data.adds.size() == 0

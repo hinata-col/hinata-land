@@ -18,7 +18,7 @@ const cur = () => listById(active) || S.lists[0] || null;
 function renderSeen() {
   $('#seenall').innerHTML = '<h2 class="hd">看過紀錄</h2>' + OPEN.map((a) => {
     const A = AREAS[a]; const n = seenIn(a); const t = S.eps[a].length;
-    return '<a class="sarow" href="' + A.page + '#all"><span class="sadot" style="background:' + A.color + '"></span><span class="saname">' + esc(A.name) + '</span><span class="satext">' + n + ' / ' + t + (a === 'M' ? ' 回' : ' 集') + '</span>'
+    return '<a class="sarow" href="' + A.page + '#all"><span class="sadot" style="background:' + A.color + '"></span><span class="saname">' + esc(A.name) + '</span><span class="satext">' + n + ' / ' + t + (A.unit || (a === 'M' ? '回' : '集')).replace(/^/, ' ') + '</span>'
       + '<span class="bar"><span style="display:block;height:100%;background:#7ED9A6;width:' + Math.max(2, Math.round(n / Math.max(1, t) * 100)) + '%"></span></span><span class="sago">繼續看 →</span></a>';
   }).join('');
 }
@@ -110,7 +110,7 @@ async function main() {
       else { patchList(l.id, { tags: tags.concat([t]) }); }
     },
     sortEp: () => {
-      const l = cur(); const order = ['R', 'H', 'M'];
+      const l = cur(); const order = ['R', 'H', 'M', 'C', 'B', 'K'];
       const items = l.items.slice().sort((x, y) => { const a = S.byKey[x], b = S.byKey[y]; if (!a || !b) { return 0; } return (order.indexOf(a.area) - order.indexOf(b.area)) || (a.n - b.n); });
       patchList(l.id, { items: items });
     },

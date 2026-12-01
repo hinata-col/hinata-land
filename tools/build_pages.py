@@ -94,7 +94,7 @@ AREA_BODY = '''<section id="top" class="wrap hero"></section>
 </section>
 <div class="stk" id="stk"></div>
 '''
-for fn, area, title in [('ganaoshi.html', 'R', '平假名推'), ('hinaai.html', 'H', '在日向坂相會'), ('madahina.html', 'M', '還沒結束！在日向坂相會')]:
+for fn, area, title in [('ganaoshi.html', 'R', '平假名推'), ('hinaai.html', 'H', '在日向坂相會'), ('madahina.html', 'M', '還沒結束！在日向坂相會'), ('hinachoi.html', 'C', 'ひなちょい'), ('hinabingo.html', 'B', 'HINABINGO!'), ('keyabingo.html', 'K', 'KEYABINGO!')]:
     page(fn, title + ' · 日向坂樂園', AREA_BODY, 'area.js', body_attr=' data-area="%s"' % area)
 
 GATE_BODY = '''<section id="top" class="wrap hero">
@@ -154,7 +154,6 @@ GAL_BODY = '''<section class="wrap ptop">
 <label class="sl gsort">排序<select id="gsort"><option>最多人收藏</option><option>最新</option></select></label>
 <button type="button" class="btn pri groll" data-act="roll" id="groll">🎲 隨機推薦一份</button>
 </div>
-<div class="pills gtags" role="group" aria-label="依標籤篩選" id="gtags"></div>
 </div>
 <div id="gpick"></div>
 <div class="gcount" id="gcount"></div>

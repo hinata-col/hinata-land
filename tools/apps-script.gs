@@ -1,6 +1,6 @@
 /**
  * 日向坂樂園：試算表一鍵更新網站
- * 試算表上方選單「日向坂樂園 → 更新網站資料」，會把三個分頁整理成 data/episodes.json 推到 GitHub，
+ * 試算表上方選單「日向坂樂園 → 更新網站資料」，會把各節目分頁整理成 data/episodes.json 推到 GitHub，
  * Cloudflare 收到更新後約 1 分鐘重新部署完成。
  *
  * 只會匯出：回、播出日、日文標題、中文標題、系列（備註、來源等欄位不會上網站）
@@ -10,7 +10,7 @@
 const REPO = 'hinata-col/hinata-land';
 const BRANCH = 'main';
 const FILE_PATH = 'data/episodes.json';
-const TABS = { R: 'ひらがな推し', H: '日向坂で会いましょう', M: 'まだひな' };
+const TABS = { R: 'ひらがな推し', H: '日向坂で会いましょう', M: 'まだひな', C: 'ひなちょい', B: 'HINABINGO!', K: 'KEYABINGO!' };
 const SERIES_TAB = '系列清單';
 const SETTINGS_TAB = '網站設定';        // A 欄設定項目、B 欄內容
 const REPORTS_TAB = '檢舉';
@@ -81,18 +81,18 @@ function fsWrite_(path, obj) {
 }
 function syncPrivate_() {
   const ss = SpreadsheetApp.getActive();
-  const links = { R: {}, H: {}, M: {} };
+  const links = { R: {}, H: {}, M: {}, C: {}, B: {}, K: {} };
   let n = 0;
   Object.keys(TABS).forEach(function (a) {
     const sh = ss.getSheetByName(TABS[a]); if (!sh) return;
     const v = sh.getDataRange().getDisplayValues();
     const head = v[0].map(function (h) { return String(h).trim(); });
-    const ci = head.indexOf('回'), cl = head.indexOf(LINK_HEADER);
-    if (ci < 0 || cl < 0) return;
-    for (let i = 1; i < v.length; i++) {
-      const id = String(v[i][ci]).trim(), url = String(v[i][cl]).trim();
-      if (/^\d+(\.\d+)?$/.test(id) && /^https:\/\//.test(url)) { links[a][a + id.replace('.', '_')] = url; n++; }
-    }
+    const cl = head.indexOf(LINK_HEADER);
+    if (head.indexOf('回') < 0 || cl < 0) return;
+    rowIds_(v, head).forEach(function (r) {
+      const url = String(v[r.row][cl]).trim();
+      if (/^https:\/\//.test(url)) { links[a][a + r.id.replace('.', '_')] = url; n++; }
+    });
   });
   let fr = ss.getSheetByName(FRIENDS_TAB);
   if (!fr) { fr = ss.insertSheet(FRIENDS_TAB); fr.getRange(1, 1, 1, 2).setValues([['Gmail', '備註']]); }
@@ -111,6 +111,27 @@ function syncPrivateMenu() {
   catch (e) { ui.alert('同步失敗：' + e.message); }
 }
 
+// 每一列的「網站用集數」。回數在不同季別重新從 1 開始時（例如ひなちょい S1 第 48 回之後 S2 又從 1 開始），
+// 就接在前一季後面連續編號（S2 第 1 回 → 49）。回數本來就連續的分頁不受影響。
+function rowIds_(v, head) {
+  const ci = head.indexOf('回'), si = head.indexOf('季別');
+  const out = [];
+  let offset = 0, maxFinal = 0, prevSeason = null;
+  for (let i = 1; i < v.length; i++) {
+    const raw = String(v[i][ci]).trim();
+    if (!/^\d+(\.\d+)?$/.test(raw)) continue;
+    let season = '';
+    if (si >= 0) { const m = String(v[i][si]).trim().match(/^S\d+/i); season = m ? m[0].toUpperCase() : ''; }
+    const n = parseFloat(raw);
+    if (season && prevSeason && season !== prevSeason && n + offset <= maxFinal) { offset = Math.floor(maxFinal); }
+    if (season) prevSeason = season;
+    const final = n + offset;
+    if (final > maxFinal) maxFinal = final;
+    out.push({ row: i, id: offset ? String(final) : raw });
+  }
+  return out;
+}
+
 function buildData_() {
   const ss = SpreadsheetApp.getActive();
   const warn = [];
@@ -126,10 +147,9 @@ function buildData_() {
     if (miss.length) { warn.push(TABS[a] + '：找不到欄位「' + miss.join('、') + '」'); areas[a] = []; return; }
     const rows = [];
     const seen = {};
-    for (let i = 1; i < v.length; i++) {
-      const id = String(v[i][col('回')]).trim();
-      if (!/^\d+(\.\d+)?$/.test(id)) continue; // 不是數字的列（空白、說明、待歸位）跳過
-      if (seen[id]) { warn.push(TABS[a] + '：第 ' + id + ' 回重複出現，只用第一筆'); continue; }
+    rowIds_(v, head).forEach(function (r) {
+      const i = r.row, id = r.id;
+      if (seen[id]) { warn.push(TABS[a] + '：第 ' + id + ' 回重複出現，只用第一筆'); return; }
       seen[id] = 1;
       const clean = function (s) { return String(s).trim(); };
       let jp = clean(v[i][col('日文標題')]);
@@ -140,7 +160,7 @@ function buildData_() {
       const syn = col('中文簡介') >= 0 ? clean(v[i][col('中文簡介')]) : '';
       if (syn) row.push(syn); // 有中文簡介才放第 6 欄
       rows.push(row);
-    }
+    });
     rows.sort(function (x, y) { return parseFloat(x[0]) - parseFloat(y[0]); });
     areas[a] = rows;
   });
@@ -171,7 +191,7 @@ function publishSite() {
   if (!token) { ui.alert('還沒設定 GitHub 金鑰，請先按「日向坂樂園 → 設定 GitHub 金鑰」。'); return; }
   const built = buildData_();
   const d = built.data;
-  const summary = '平假名推 ' + d.areas.R.length + ' 集、日會 ' + d.areas.H.length + ' 集、まだひな ' + d.areas.M.length + ' 回、系列 ' + d.series.length + ' 個';
+  const summary = '平假名推 ' + d.areas.R.length + ' 集、日會 ' + d.areas.H.length + ' 集、まだひな ' + d.areas.M.length + ' 回、ひなちょい ' + d.areas.C.length + ' 回、HINABINGO! ' + d.areas.B.length + ' 回、KEYABINGO! ' + d.areas.K.length + ' 回、系列 ' + d.series.length + ' 個';
   const warnTxt = built.warn.length ? '\n\n注意：\n・' + built.warn.slice(0, 15).join('\n・') : '';
   if (ui.alert('要更新網站嗎？', summary + warnTxt, ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
 
