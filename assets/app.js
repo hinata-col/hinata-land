@@ -38,7 +38,8 @@ export const emit = () => subs.forEach((fn) => { try { fn(); } catch (e) { conso
 
 export const keyOf = (area, id) => area + String(id).replace('.', '_');
 export const titleOf = (e) => (e && (e.zh || e.jp)) || '（標題待補）';
-export const epLabel = (e) => AREAS[e.area].short + ' #' + e.id;
+export const numText = (e) => (e.no || '#' + e.id);
+export const epLabel = (e) => AREAS[e.area].short + ' ' + numText(e);
 
 async function loadData() {
   const r = await fetch('/data/episodes.json', { cache: 'no-cache' });
@@ -60,7 +61,7 @@ async function loadData() {
       const tags = String(x[4] || '').split(/[,、，]\s*/).map((t) => t.trim()).filter(Boolean)
         .sort((p, q) => S.series.indexOf(p) - S.series.indexOf(q));
       tags.forEach((t) => { if (!S.tagColor[t]) { S.tagColor[t] = PAL[Object.keys(S.tagColor).length % PAL.length]; } });
-      const e = { area: a, id: id, n: parseFloat(id), date: x[1] || '', jp: x[2] || '', zh: x[3] || '', syn: x[5] || '', tags: tags, key: keyOf(a, id) };
+      const e = { area: a, id: id, n: parseFloat(id), date: x[1] || '', jp: x[2] || '', zh: x[3] || '', syn: x[5] || '', no: x[6] || '', tags: tags, key: keyOf(a, id) };
       S.byKey[e.key] = e;
       return e;
     });

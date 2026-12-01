@@ -1,6 +1,6 @@
 // 園區頁（平假名推／在日向坂相會／まだひな 共用）
 import {
-  S, AREAS, OPEN, AREA_PREFIX, setting, init, dataReady, onChange, header, footer, esc, $, bind, toast, titleOf, epLabel,
+  S, AREAS, OPEN, numText, AREA_PREFIX, setting, init, dataReady, onChange, header, footer, esc, $, bind, toast, titleOf, epLabel,
   setSeen, loadStats, likesOf, addsOf, cmtsOf, toggleLike, toggleInList, createList,
   loadComments, loadAllComments, addComment, setNote, deleteComment, openReport, openNick
 } from './app.js';
@@ -30,7 +30,7 @@ const TEXT = {
     lead: (n, sp) => '「まだまだ！日向坂で会いましょう」全 ' + n + ' 回。搜尋標題、篩選系列，順便記下自己看到哪裡。'
   },
   C: {
-    watch: '日向坂46 的衍生節目。Season 1 是成員化身記者採訪來賓，Season 2 改成成員輪流發表自己的興趣。集數接續編號（Season 2 第 1 回是 #49）。',
+    watch: '日向坂46 的衍生節目。Season 1 是成員化身記者採訪來賓，Season 2 改成成員輪流發表自己的興趣。',
     statLabel: (last) => '全部集數（' + last + ' 完結）',
     p2: '解謎、桌上遊戲、小眾運動等，成員們推薦自己的興趣。',
     p3: '全部集數一路排下來，可以搜尋標題，邊追邊勾選自己看過的集數。',
@@ -66,7 +66,11 @@ function prepare() {
   ALL.forEach((e) => { if (e.n % 1 === 0 && e.n > maxAll) { maxAll = e.n; } if (e.n % 1 === 0 && e.n > maxN && e.date && e.date <= today) { maxN = e.n; lastDate = e.date; } });
   if (!maxN) { maxN = maxAll; }
   ranges = [];
-  if (maxAll > 60) {
+  const seasons = [];
+  ALL.forEach((e) => { const sn = (e.no || '').split(' ')[0]; if (sn && !seasons.some((x) => x.sn === sn)) { seasons.push({ sn: sn, a: e.n, b: e.n }); } if (sn) { const x = seasons.filter((y) => y.sn === sn)[0]; x.a = Math.min(x.a, e.n); x.b = Math.max(x.b, e.n); } });
+  if (seasons.length > 1) {
+    seasons.forEach((x) => { ranges.push([x.sn, x.a, x.b]); });
+  } else if (maxAll > 60) {
     const top = Math.floor((maxAll - 1) / 50) * 50 + 1;
     ranges.push(['最新 ' + top + '–' + maxAll, top, 9999]);
     for (let a = 1; a < top; a += 50) { ranges.push([a + '–' + (a + 49), a, a + 49]); }
@@ -124,7 +128,7 @@ function renderMustInner() {
     $('#mustg').innerHTML = '<div class="card must" style="background:#FFFFFF;grid-column:1/-1"><h3 class="hd">還沒有人按讚</h3><div class="meta">到下面的園區地圖，幫你喜歡的集數按個「♡ 讚」，讚最多的幾集就會排到這裡。</div></div>';
     return;
   }
-  $('#mustg').innerHTML = top.map((e, k) => '<div class="card must' + (F.mopen === e.key ? ' open' : '') + '" style="background:' + tint[k % tint.length] + '"><div class="pills"><span class="rk hd">第 ' + (k + 1) + ' 名</span><span class="epb hd">#' + esc(e.id) + '</span></div>'
+  $('#mustg').innerHTML = top.map((e, k) => '<div class="card must' + (F.mopen === e.key ? ' open' : '') + '" style="background:' + tint[k % tint.length] + '"><div class="pills"><span class="rk hd">第 ' + (k + 1) + ' 名</span><span class="epb hd">' + esc(numText(e)) + '</span></div>'
     + '<h3 class="hd">' + esc(titleOf(e)) + '</h3><div class="meta">讚 ' + likesOf(e) + '　收藏 ' + addsOf(e) + '</div>'
     + '<div class="mact"><button type="button" class="btn act" data-act="mcmt" data-arg="' + e.key + '" aria-expanded="' + (F.mopen === e.key) + '">留言 ' + cmtsOf(e) + '</button>' + vlinkHtml(e) + '</div>'
     + (F.mopen === e.key ? cmtDrawer(e, 'mc-') : '') + '</div>').join('');
@@ -179,7 +183,7 @@ function filtered() {
   let base;
   if (q) {
     const num = q.replace(/^#/, '');
-    base = /^\d+(\.5)?$/.test(num) ? ALL.filter((e) => e.id === num || e.id === num + '.5') : ALL.filter((e) => (e.zh + ' ' + e.jp + ' ' + e.syn + ' ' + (S.notes[e.key] || '')).toLowerCase().indexOf(q) !== -1 || !!cmtHit(e, q));
+    base = /^\d+(\.5)?$/.test(num) ? ALL.filter((e) => (e.no ? e.no.toLowerCase().replace(/^.* #/, '') === num : (e.id === num || e.id === num + '.5'))) : ALL.filter((e) => (e.zh + ' ' + e.jp + ' ' + e.syn + ' ' + (S.notes[e.key] || '')).toLowerCase().indexOf(q) !== -1 || !!cmtHit(e, q));
   } else {
     const rg = ranges.filter((x) => x[0] === F.range)[0] || ranges[0];
     base = ALL.filter((e) => e.n >= rg[1] && e.n <= rg[2] + 0.9);
@@ -216,8 +220,8 @@ function rowHtml(e) {
   const picked = S.lists.some((l) => l.items.indexOf(e.key) >= 0);
   const isPop = F.pop === e.key, isOpen = F.open === e.key;
   let h = '<article class="row" style="background:' + (seen ? '#EFFBF4' : '#FFFFFF') + '">'
-    + '<div class="ra"><span class="ep hd">#' + esc(e.id) + '</span><span class="date">' + esc(e.date || '特別篇') + '</span></div>'
-    + '<div class="rs"><button type="button" class="seen" data-act="seen" data-arg="' + e.key + '" aria-pressed="' + seen + '" aria-label="第 ' + esc(e.id) + ' 回 標記為看過">' + (seen ? '☑ 看過' : '☐ 看過') + '</button></div>'
+    + '<div class="ra"><span class="ep hd">' + esc(numText(e)) + '</span><span class="date">' + esc(e.date || '特別篇') + '</span></div>'
+    + '<div class="rs"><button type="button" class="seen" data-act="seen" data-arg="' + e.key + '" aria-pressed="' + seen + '" aria-label="' + esc(numText(e)) + ' 標記為看過">' + (seen ? '☑ 看過' : '☐ 看過') + '</button></div>'
     + '<div class="rb"><div class="tt">' + esc(titleOf(e)) + '</div>' + (e.jp && e.zh ? '<div class="jp" lang="ja">' + esc(e.jp) + '</div>' : '')
     + (e.syn ? '<div class="syn' + (F.syn === e.key ? ' open' : '') + '">' + esc(e.syn) + '</div><button type="button" class="lnk synt" data-act="syn" data-arg="' + e.key + '">' + (F.syn === e.key ? '收起簡介' : '看完整簡介') + '</button>' : '')
     + (S.notes[e.key] ? '<div class="mynote">📝 ' + esc(S.notes[e.key].length > 60 ? S.notes[e.key].slice(0, 60) + '…' : S.notes[e.key]) + '</div>' : '')

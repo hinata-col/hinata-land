@@ -127,7 +127,7 @@ function rowIds_(v, head) {
     if (season) prevSeason = season;
     const final = n + offset;
     if (final > maxFinal) maxFinal = final;
-    out.push({ row: i, id: offset ? String(final) : raw });
+    out.push({ row: i, id: offset ? String(final) : raw, raw: raw, season: season });
   }
   return out;
 }
@@ -147,7 +147,9 @@ function buildData_() {
     if (miss.length) { warn.push(TABS[a] + '：找不到欄位「' + miss.join('、') + '」'); areas[a] = []; return; }
     const rows = [];
     const seen = {};
-    rowIds_(v, head).forEach(function (r) {
+    const ids = rowIds_(v, head);
+    const renumbered = ids.some(function (r) { return r.id !== r.raw; }); // 季別重新編號的分頁，網站顯示「S2 #1」
+    ids.forEach(function (r) {
       const i = r.row, id = r.id;
       if (seen[id]) { warn.push(TABS[a] + '：第 ' + id + ' 回重複出現，只用第一筆'); return; }
       seen[id] = 1;
@@ -158,7 +160,8 @@ function buildData_() {
       const tags = clean(v[i][col('系列')]).split(/\s*[,、，]\s*/).filter(String).join(',');
       const row = [id, clean(v[i][col('播出日')]), jp, zh, tags];
       const syn = col('中文簡介') >= 0 ? clean(v[i][col('中文簡介')]) : '';
-      if (syn) row.push(syn); // 有中文簡介才放第 6 欄
+      if (syn || renumbered) row.push(syn); // 有中文簡介才放第 6 欄
+      if (renumbered) row.push((r.season || 'S1') + ' #' + r.raw); // 第 7 欄：顯示用的編號
       rows.push(row);
     });
     rows.sort(function (x, y) { return parseFloat(x[0]) - parseFloat(y[0]); });
