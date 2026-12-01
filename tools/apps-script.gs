@@ -24,7 +24,7 @@ function onOpen() {
     .addItem('只重新部署網站', 'deployOnly')
     .addItem('只同步影片連結與朋友名單', 'syncPrivateMenu')
     .addSeparator()
-    .addItem('改系列名稱（三個分頁一起改）', 'renameSeries')
+    .addItem('改系列名稱（六個分頁一起改）', 'renameSeries')
     .addItem('讀取檢舉', 'loadReports')
     .addItem('處理檢舉（依「處理方式」欄執行）', 'handleReports')
     .addSeparator()
@@ -224,7 +224,7 @@ function publishSite() {
 }
 
 
-// ── 改系列名稱：系列清單和三個分頁的系列欄一起改；新名稱留空就是刪掉這個系列 ──
+// ── 改系列名稱：系列清單和六個分頁的系列欄一起改；新名稱留空就是刪掉這個系列 ──
 function renameSeries() {
   const ui = SpreadsheetApp.getUi();
   const a = ui.prompt('改系列名稱', '舊的系列名稱（要一字不差）', ui.ButtonSet.OK_CANCEL);
@@ -245,7 +245,7 @@ function renameSeries() {
   ui.alert('完成：改了 ' + n + ' 集。\n記得按「更新網站資料」讓網站也換掉。');
 }
 
-// 把三個分頁「系列」欄裡的 oldName 換成 newName（newName 空白＝拿掉），回傳改了幾集
+// 把六個分頁「系列」欄裡的 oldName 換成 newName（newName 空白＝拿掉），回傳改了幾集
 function renameInTabs_(oldName, newName) {
   const ss = SpreadsheetApp.getActive();
   let n = 0;
@@ -269,7 +269,7 @@ function renameInTabs_(oldName, newName) {
   return n;
 }
 
-// 在「系列清單」直接改名時，自動同步到三個分頁
+// 在「系列清單」直接改名時，自動同步到六個分頁
 function onEdit(e) {
   try {
     if (!e || !e.range) return;
