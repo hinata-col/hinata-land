@@ -328,7 +328,6 @@ footer{padding:24px 16px}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .dlabel{font-size:13px;font-weight:900;margin-bottom:8px;color:#44507F}
 .gate.one{grid-template-columns:minmax(0,460px);justify-content:center}
-.page.hira{background:linear-gradient(180deg,#CDEFB8 0,#E6F7D9 600px,#FFF6DD 1300px,#FFF6DD 100%)}
 .arname.hiraname{-webkit-text-stroke:6px #1E2B78;paint-order:stroke fill;filter:drop-shadow(2px 0 0 #FFFFFF) drop-shadow(-2px 0 0 #FFFFFF) drop-shadow(0 2px 0 #FFFFFF) drop-shadow(0 -2px 0 #FFFFFF) drop-shadow(4px 4px 0 #1E2B78);letter-spacing:.02em}
 @media (max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
@@ -367,3 +366,14 @@ footer{padding:24px 16px}
 
 .arhead.two{flex-wrap:wrap}.arhead.two .arlogo{width:230px;max-width:none}.arhead.two .arlogo+.arlogo{width:190px}.arhead.two>div:last-child{flex-basis:100%}
 @media (max-width:640px){.arhead.two .arlogo{width:150px}.arhead.two .arlogo+.arlogo{width:120px}}
+
+/* 園區頁背景：「日向坂」系列節目用天空藍、「平假名櫸／けやき」系列節目用墨綠，每個節目深淺不同 */
+.page.th-H{background:linear-gradient(180deg,#A9D9F7 0,#C4E6FA 700px,#DDF1FD 100%)}
+.page.th-M{background:linear-gradient(180deg,#B9E8F8 0,#D3F1FB 700px,#E8F8FD 100%)}
+.page.th-C{background:linear-gradient(180deg,#8FCDF2 0,#AEDDF8 700px,#CBE9FB 100%)}
+.page.th-B{background:linear-gradient(180deg,#78BEEA 0,#98D2F4 700px,#B9E2F9 100%)}
+.page.th-R{background:linear-gradient(180deg,#B5E3BF 0,#CBEBD2 700px,#DFF4E3 100%)}
+.page.th-K{background:linear-gradient(180deg,#98D5A8 0,#B1E0BD 700px,#C9EBD2 100%)}
+/* KEYABINGO! 標題配色：取自 LOGO 的黃＋洋紅 */
+body[data-area="K"] .arname{color:#FFE14D;-webkit-text-stroke:6px #2F5D3A;filter:drop-shadow(4px 4px 0 #E0328A)}
+@media (max-width:640px){body[data-area="K"] .arname{-webkit-text-stroke:5px #2F5D3A}}

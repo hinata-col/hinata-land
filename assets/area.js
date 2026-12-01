@@ -299,6 +299,7 @@ function renderAll() { renderMust(); renderRows(); renderProg(); }
 
 async function main() {
   header('area', AREA); footer();
+  document.querySelector('.page').classList.add('th-' + AREA);
   if (AREA === 'R') { document.querySelector('.page').classList.add('hira'); }
   await dataReady();
   // 還沒開放的新園區：一般訪客只看到說明；站長加上 ?preview=1 可以先檢查頁面
