@@ -8,9 +8,9 @@ export const AREAS = {
   H: { key: 'H', name: '在日向坂相會', jp: '日向坂で会いましょう', short: '日會', color: '#A9D9F7', ink: '#2F7FC4', page: '/hinaai', logo: '/assets/logo-hinaai.webp', no: 'No.02', years: '2019–', desc: '本篇，每週日深夜播出中。' },
   M: { key: 'M', name: '還沒結束！在日向坂相會', jp: 'まだまだ！日向坂で会いましょう', short: 'まだひな', color: '#D3F1FB', ink: '#1B8FB0', page: '/madahina', logo: '/assets/logo-madahina.webp', no: 'No.03', years: '2026–', desc: 'Lemino 獨家，和本篇連動的衍生節目。' },
   // 以下三個園區只有在試算表「網站設定」把「開放：○○」填成 TRUE 之後才會出現在大門和選單
-  C: { key: 'C', name: 'ひなちょい', jp: '日向坂46です。ちょっといいですか？', short: 'ひなちょい', color: '#FFD9A8', ink: '#A65A00', page: '/hinachoi', logo: '', no: 'No.04', years: '2020–2023', unit: '回', gated: true, desc: '日向坂46 的衍生節目，成員化身記者採訪來賓，後來改成輪流發表自己的興趣。' },
-  B: { key: 'B', name: 'HINABINGO!', jp: 'HINABINGO!', short: 'HINABINGO!', color: '#F7C9F0', ink: '#9B2F8C', page: '/hinabingo', logo: '', no: 'No.05', years: '2019', unit: '回', gated: true, desc: '2019 年播出，和小籔千豊一起挑戰各種企劃的日向坂46 冠名綜藝。' },
-  K: { key: 'K', name: 'KEYABINGO!', jp: 'KEYABINGO!', short: 'KEYABINGO!', color: '#FFE08A', ink: '#8A6200', page: '/keyabingo', logo: '', no: 'No.06', years: '2017–2018', unit: '回', gated: true, desc: '欅坂46、けやき坂46 的冠名綜藝，2017–2018 年播出。' }
+  C: { key: 'C', name: 'ひなちょい', jp: '日向坂46です。ちょっといいですか？', short: 'ひなちょい', color: '#FFD9A8', ink: '#A65A00', page: '/hinachoi', logo: '/assets/logo-hinachoi.webp', logo2: '/assets/logo-hinachoi2.webp', no: 'No.04', years: '2020–2023', unit: '回', gated: true, desc: '日向坂46 的衍生節目，成員化身記者採訪來賓，後來改成輪流發表自己的興趣。' },
+  B: { key: 'B', name: 'HINABINGO!', jp: 'HINABINGO!', short: 'HINABINGO!', color: '#F7C9F0', ink: '#9B2F8C', page: '/hinabingo', logo: '/assets/logo-hinabingo.webp', no: 'No.05', years: '2019', unit: '回', gated: true, desc: '2019 年播出，和小籔千豊一起挑戰各種企劃的日向坂46 冠名綜藝。' },
+  K: { key: 'K', name: 'KEYABINGO!', jp: 'KEYABINGO!', short: 'KEYABINGO!', color: '#FFE08A', ink: '#8A6200', page: '/keyabingo', logo: '/assets/logo-keyabingo.webp', no: 'No.06', years: '2017–2018', unit: '回', gated: true, desc: '欅坂46、けやき坂46 的冠名綜藝，2017–2018 年播出。' }
 };
 export const ALL_AREAS = ['R', 'H', 'M', 'C', 'B', 'K'];
 export const OPEN = ['R', 'H', 'M'].filter((a) => OPEN_AREAS.indexOf(a) >= 0);

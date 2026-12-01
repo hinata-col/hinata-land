@@ -101,7 +101,7 @@ function renderHero() {
     ? '<h1 class="hd arname hiraname" aria-label="平假名推"><span style="color:#F2569C">平</span><span style="color:#8A63DE">假</span><span style="color:#3A8CEB">名</span><span style="color:#F2569C">推</span></h1>'
     : '<h1 class="hd arname">' + esc(A.name) + '</h1>';
   const sp = ALL.filter((e) => e.n % 1 !== 0).length;
-  $('#top').innerHTML = '<div style="flex:1 1 480px;min-width:0"><div class="arhead">' + (A.logo ? '<img class="arlogo" src="' + A.logo + '" alt="' + esc(A.jp) + ' 節目 LOGO">' : '') + '<div>' + nameHtml + '<div class="arjp" lang="ja">' + esc(A.jp) + '</div></div></div>'
+  $('#top').innerHTML = '<div style="flex:1 1 480px;min-width:0"><div class="arhead' + (A.logo2 ? ' two' : '') + '">' + (A.logo ? '<img class="arlogo" src="' + A.logo + '" alt="' + esc(A.jp) + ' 節目 LOGO">' : '') + (A.logo2 ? '<img class="arlogo" src="' + A.logo2 + '" alt="' + esc(A.name) + ' Season 2 LOGO">' : '') + '<div>' + nameHtml + '' + (A.name === A.jp ? '' : '<div class="arjp" lang="ja">' + esc(A.jp) + '</div>') + '</div></div>'
     + '<div class="watch">' + esc(TEXT.watch) + '</div></div>'
     + '<div class="stats"><div class="card stat" style="background:#FFB3AB"><span class="statnum hd" style="display:block;font-size:40px;font-weight:900;line-height:1.1">' + maxN + '</span><span class="statlab">' + esc(TEXT.statLabel(lastDate)) + '</span></div>'
     + '<div class="card stat" style="background:#A8EBE2"><span class="statnum hd" style="display:block;font-size:40px;font-weight:900;line-height:1.1">' + SER.length + '</span><span class="statlab">主題園區</span></div></div>';
