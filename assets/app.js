@@ -324,14 +324,33 @@ export function header(page, area) {
   const items = OPEN.map((a) => { const A = AREAS[a]; return '<a href="' + A.page + '"' + (area === a ? ' aria-current="page"' : '') + '><span class="dot" style="background:' + A.color + '"></span><span class="mn">' + A.name + '<small lang="ja">' + A.jp + '</small></span></a>'; }).join('');
   let h = '<header class="gh' + (area ? ' area' : '') + '"><div class="gh1"><a class="brand hd" href="/">日向坂樂園</a>'
     + '<details class="ghd"><summary class="hd">園區 <span class="car" aria-hidden="true">▾</span></summary><nav class="ghm" aria-label="園區">' + items + '</nav></details>'
-    + '<nav class="ghu" aria-label="我的"><a href="/passport"' + (page === 'passport' ? ' aria-current="page"' : '') + '>我的護照</a><a href="/gallery"' + (page === 'gallery' ? ' aria-current="page"' : '') + '>遊客推薦</a></nav></div>';
+    + '<details class="pop"><summary aria-label="選單：我的護照、遊客推薦、相關連結">' + MENU_ICON + '</summary><nav class="popm hd" aria-label="選單">'
+    + '<a href="/passport"' + (page === 'passport' ? ' aria-current="page"' : '') + '><span class="pic" style="background:#FFE08A">' + PIC.pass + '</span>我的護照<small class="pnl"' + (S.ready && S.isAnon ? '' : ' hidden') + '>（未登入）</small></a>'
+    + '<a href="/gallery"' + (page === 'gallery' ? ' aria-current="page"' : '') + '><span class="pic" style="background:#FFB8B0">' + PIC.star + '</span>遊客推薦</a><hr>'
+    + '<a href="#links" data-links><span class="pic" style="background:#A9D8F5">' + PIC.link + '</span>相關連結</a></nav></details></div>';
   if (area) { h += '<nav class="ghs" aria-label="本園區"><a href="#paths">遊玩路線</a><a href="#must">人氣設施</a><a href="#series">主題園區</a><a href="#all">園區地圖</a></nav>'; }
   h += '</header>' + BUNTING;
   $('#hdr').innerHTML = h;
   if (headerBound) { return; }
   headerBound = true;
-  document.addEventListener('click', (ev) => { const d = $('.ghd'); if (d && d.open && !d.contains(ev.target)) { d.open = false; } });
+  document.addEventListener('click', (ev) => {
+    const d = $('.ghd'); if (d && d.open && !d.contains(ev.target)) { d.open = false; }
+    const p = $('.pop'); if (p && p.open && !p.contains(ev.target)) { p.open = false; }
+    const l = ev.target.closest('[data-links]');
+    if (l) { ev.preventDefault(); if (p) { p.open = false; } history.replaceState(null, '', '#links'); openLinksLazy(); }
+  });
+  // 「我的護照（未登入）」：登入狀態改變時跟著更新
+  onChange(() => { const n = $('.pnl'); if (n) { n.hidden = !(S.ready && S.isAnon); } });
+  if (location.hash === '#links') { openLinksLazy(); }
 }
+function openLinksLazy() { import('./links.js').then((m) => m.openLinks()).catch((e) => { console.error(e); toast('相關連結暫時打不開，請稍後再試'); }); }
+// 選單按鈕圖示：一束氣球
+const MENU_ICON = '<svg width="36" height="36" viewBox="3 2 34 36" aria-hidden="true"><g fill="none" stroke="#1F2A5A" stroke-width="1.3" stroke-linecap="round"><path d="M11 21 L20 35"/><path d="M29 21 L20 35"/><path d="M20 17.5 L20 35"/></g><ellipse cx="11" cy="13" rx="6.2" ry="7.2" fill="#5BBEE5" stroke="#1F2A5A" stroke-width="1.8"/><path d="M9.6 20.0 l1.4 1.8 l1.4 -1.8 z" fill="#5BBEE5" stroke="#1F2A5A" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 9.8 q1 -2 3 -2.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/><ellipse cx="29" cy="13" rx="6.2" ry="7.2" fill="#FFB8B0" stroke="#1F2A5A" stroke-width="1.8"/><path d="M27.6 20.0 l1.4 1.8 l1.4 -1.8 z" fill="#FFB8B0" stroke="#1F2A5A" stroke-width="1.3" stroke-linejoin="round"/><path d="M26 9.8 q1 -2 3 -2.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/><ellipse cx="20" cy="10" rx="6.2" ry="7.2" fill="#D6382E" stroke="#1F2A5A" stroke-width="1.8"/><path d="M18.6 17.0 l1.4 1.8 l1.4 -1.8 z" fill="#D6382E" stroke="#1F2A5A" stroke-width="1.3" stroke-linejoin="round"/><path d="M17 6.8 q1 -2 3 -2.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/><path d="M17.6 33.6 l2.4 1.6 l2.4 -1.6 l-.6 3 l-1.8 -1.2 l-1.8 1.2 z" fill="#FFC83D" stroke="#1F2A5A" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const PIC = {
+  pass: '<svg width="18" height="18" viewBox="0 0 30 30" fill="none" stroke="#1F2A5A" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="18" height="24" rx="3" fill="#fff"/><circle cx="15" cy="13" r="4.5"/><path d="M10 22h10"/></svg>',
+  star: '<svg width="18" height="18" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3.5l3.4 7 7.6 1.1-5.5 5.3 1.3 7.6L15 20.9l-6.8 3.6 1.3-7.6L4 11.6l7.6-1.1z" fill="#fff" stroke="#1F2A5A" stroke-width="2.6" stroke-linejoin="round"/></svg>',
+  link: '<svg width="18" height="18" viewBox="0 0 30 30" fill="none" stroke="#1F2A5A" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M13 17a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M17 13a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l1.5-1.5"/></svg>'
+};
 export const FOOTER = '日向坂樂園是粉絲自製的非官方看點導覽，只整理集數與推薦，不提供任何影片，與節目及相關單位無關。節目內容請以テレビ東京與 Lemino 的官方資訊為準。';
 export const OFFICIAL = [
   ['日向坂46 官方網站', 'https://www.hinatazaka46.com/'],

@@ -24,3 +24,23 @@
 @media (max-width:900px){.gate.one{grid-template-columns:minmax(0,1fr)}}
 .gate.two{grid-template-columns:repeat(2,minmax(0,440px));justify-content:center}
 @media (max-width:900px){.gate.two{grid-template-columns:minmax(0,1fr)}}
+
+/* 首頁「遊客服務中心」導覽立牌：我的護照、遊客推薦、相關連結 */
+.gb{position:relative;max-width:520px;margin:10px auto 0;container-type:inline-size}
+.gb .gb-top{position:relative;z-index:0;display:block;width:100%;height:auto;overflow:visible}
+.gb .gb-post{position:absolute;top:calc(37.5cqw - 2px);bottom:calc(25cqw - 2px);width:calc(4.2cqw + 2.4px);border-top:0;border-bottom:0;border:2.5px solid #1F2A5A;border-radius:3px;background:#FBF3DF;background-image:linear-gradient(90deg,transparent 58%,rgba(31,42,90,.08) 58%);box-sizing:border-box;z-index:0}
+.gb .gb-post.l{left:calc(4.4cqw - 1.2px)}.gb .gb-post.r{right:calc(4.4cqw - 1.2px)}
+.gb .gb-signs{position:relative;z-index:1;display:flex;flex-direction:column;gap:20px;padding:10px 0 0}
+.gb .gb-row{position:relative;padding:0 11.5cqw}
+.gb .gb-br{position:absolute;height:8px;width:6cqw;border:2.5px solid #1F2A5A;border-radius:2px;background:#FBF3DF;box-sizing:border-box}
+.gb .gb-row.r .gb-br{left:7.8cqw}.gb .gb-row.l .gb-br{right:7.8cqw}
+.gb .gb-br.a{top:24%}.gb .gb-br.b{bottom:24%}
+.gb .gb-sg{display:block;text-decoration:none;color:#1F2A5A;filter:drop-shadow(2.5px 0 0 #1F2A5A) drop-shadow(-2.5px 0 0 #1F2A5A) drop-shadow(0 2.5px 0 #1F2A5A) drop-shadow(0 -2.5px 0 #1F2A5A) drop-shadow(3px 4px 0 #1F2A5A)}
+.gb .gb-in{display:flex;align-items:center;gap:10px;padding:11px 28px 11px 10px;border-radius:10px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%)}
+.gb .gb-row.l .gb-in{flex-direction:row-reverse;padding:11px 10px 11px 28px;clip-path:polygon(24px 0,100% 0,100% 100%,24px 100%,0 50%)}
+
+.gb .gb-ic{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#fff;border:2.5px solid #1F2A5A;display:flex;align-items:center;justify-content:center}
+.gb .gb-tx{flex:1;min-width:0}
+.gb h3{margin:0;font-size:18px}.gb p{margin:2px 0 0;font-size:11.5px;line-height:1.4}
+.gb .gb-go{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:2.2px solid #1F2A5A;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55)}
+.gb .gb-bottom{position:relative;z-index:0;display:block;width:100%;height:auto;margin-top:14px}
