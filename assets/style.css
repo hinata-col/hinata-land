@@ -407,7 +407,8 @@ body[data-area="K"] .arname{color:#FFE14D;-webkit-text-stroke:6px #2F5D3A;filter
 .lk-x{width:38px;height:38px;border-radius:50%;border:2px solid #1F2A5A;background:#fff;font-size:17px;font-weight:900;cursor:pointer;color:#1F2A5A}
 .lk-grp{margin:14px 0 10px;display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #1F2A5A;border-radius:16px;box-shadow:3px 3px 0 #1F2A5A;padding:10px 12px}
 .lk-grp b{font-size:16px}
-.lk-sun{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:3px solid #1F2A5A;box-sizing:border-box;background:radial-gradient(circle at 35% 30%,#FFF1B0,#FFC83D 60%,#F0A91E)}
+.lk-sun{flex:0 0 auto;position:relative;width:48px;height:48px;border-radius:50%;border:3px solid #1F2A5A;box-sizing:border-box;overflow:hidden;background:radial-gradient(circle at 35% 30%,#FFF1B0,#FFC83D 60%,#F0A91E)}
+.lk-sun img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
 .lk-tabs{display:flex;gap:8px;margin:6px 0 10px}
 .lk-tabs button{flex:1;min-height:38px;border-radius:999px;border:2px solid #1F2A5A;background:#fff;font-weight:900;font-size:14px;cursor:pointer;color:#1F2A5A}
 .lk-tabs button[aria-pressed="true"]{background:#1F2A5A;color:#fff}
