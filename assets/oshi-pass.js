@@ -22,7 +22,7 @@ function mrz() {
   return [l1, l2];
 }
 const av = (m, cls) => '<span class="' + cls + '" data-i="' + esc(m.name.slice(0, 1)) + '">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span>';
-const SUN = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="#FFC83D" stroke-width="2" stroke-linecap="round"><path d="M10 1v3M10 16v3M1 10h3M16 10h3M3.6 3.6l2 2M14.4 14.4l2 2M3.6 16.4l2-2M14.4 5.6l2-2"/></g><circle cx="10" cy="10" r="4.5" fill="#FFC83D"/></svg>';
+const SUN = '<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><g stroke="#FFEC6A" stroke-width="2.2" stroke-linecap="round"><path d="M10 1v3M10 16v3M1 10h3M16 10h3M3.6 3.6l2 2M14.4 14.4l2 2M3.6 16.4l2-2M14.4 5.6l2-2"/></g><circle cx="10" cy="10" r="4.6" fill="#FFEC6A" stroke="#FFFFFF" stroke-width="1.2"/></svg>';
 
 export function renderPassCard() {
   const box = $('#idpass'); if (!box) { return; }
@@ -131,42 +131,42 @@ async function saveImage() {
   const H = 300 + 330 + (os.length ? 90 + os.length * 130 : 0) + (ws.length ? 90 + wRows * 170 : 0) + 170 + P;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
   const imgs = {}; await Promise.all([...os, ...ws].map(async (id) => { imgs[id] = await loadImg(byId[id].photo); }));
-  c.fillStyle = '#CFEFFF'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#E6F9FF'; c.fillRect(0, 0, W, H);
   const cx = P, cy = P, cw = W - P * 2, ch = H - P * 2;
-  rr(c, cx + 14, cy + 14, cw, ch, 44); c.fillStyle = N; c.fill();
-  rr(c, cx, cy, cw, ch, 44); c.fillStyle = '#FFFBEF'; c.fill();
+  rr(c, cx + 14, cy + 14, cw, ch, 44); c.fillStyle = '#9FE9FF'; c.fill();
+  rr(c, cx, cy, cw, ch, 44); { const g = c.createLinearGradient(0, cy, 0, cy + ch); g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#F3FCFF'); c.fillStyle = g; } c.fill();
   c.save(); rr(c, cx, cy, cw, ch, 44); c.clip();
-  c.strokeStyle = 'rgba(91,190,229,.16)'; c.lineWidth = 2; for (let r = 24; r < 1400; r += 26) { c.beginPath(); c.arc(cx + cw * 0.86, cy + 300, r, 0, Math.PI * 2); c.stroke(); }
-  c.fillStyle = N; c.fillRect(cx, cy, cw, 170);
-  c.fillStyle = '#FFC83D'; c.beginPath(); c.arc(cx + 70, cy + 85, 20, 0, Math.PI * 2); c.fill();
-  c.strokeStyle = '#FFC83D'; c.lineWidth = 6; c.lineCap = 'round'; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; c.beginPath(); c.moveTo(cx + 70 + Math.cos(a) * 30, cy + 85 + Math.sin(a) * 30); c.lineTo(cx + 70 + Math.cos(a) * 40, cy + 85 + Math.sin(a) * 40); c.stroke(); }
-  c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = '#FFF6DD'; c.font = '900 46px ' + HD; c.fillText('日向坂樂園 PASSPORT', cx + 128, cy + 86);
-  c.font = '500 24px ' + F; c.globalAlpha = 0.8; c.fillText('HINATA LAND · パスポート', cx + 128, cy + 128); c.globalAlpha = 1;
+  c.strokeStyle = 'rgba(23,209,255,.10)'; c.lineWidth = 2; for (let r = 24; r < 1400; r += 26) { c.beginPath(); c.arc(cx + cw * 0.86, cy + 300, r, 0, Math.PI * 2); c.stroke(); }
+  { const g = c.createLinearGradient(cx, 0, cx + cw, 0); g.addColorStop(0, '#17D1FF'); g.addColorStop(1, '#5FE0FF'); c.fillStyle = g; } c.fillRect(cx, cy, cw, 170); c.fillStyle = '#FFEC6A'; c.fillRect(cx, cy + 166, cw, 8);
+  c.fillStyle = '#FFEC6A'; c.beginPath(); c.arc(cx + 70, cy + 85, 20, 0, Math.PI * 2); c.fill(); c.strokeStyle = '#FFFFFF'; c.lineWidth = 4; c.stroke();
+  c.strokeStyle = '#FFEC6A'; c.lineWidth = 6; c.lineCap = 'round'; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; c.beginPath(); c.moveTo(cx + 70 + Math.cos(a) * 30, cy + 85 + Math.sin(a) * 30); c.lineTo(cx + 70 + Math.cos(a) * 40, cy + 85 + Math.sin(a) * 40); c.stroke(); }
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = N; c.font = '900 46px ' + HD; c.fillText('日向坂樂園 PASSPORT', cx + 128, cy + 86);
+  c.font = '500 24px ' + F; c.globalAlpha = 0.75; c.fillText('HINATA LAND · パスポート', cx + 128, cy + 128); c.globalAlpha = 1;
   c.textAlign = 'right'; c.font = '500 24px ' + F; c.fillText('護照號碼 No.', cx + cw - 40, cy + 70);
-  c.fillStyle = '#FFC83D'; c.font = '700 50px "Courier New",monospace'; c.fillText(noText() || '------', cx + cw - 40, cy + 128);
+  c.font = '700 50px "Courier New",monospace'; { const t = noText() || '------', tw = c.measureText(t).width; rr(c, cx + cw - 40 - tw - 16, cy + 88, tw + 32, 54, 12); c.fillStyle = '#FFEC6A'; c.fill(); c.fillStyle = N; c.fillText(t, cx + cw - 40, cy + 131); }
   let y = cy + 220;
   const top = byId[os[0]];
-  if (top) { photo(c, imgs[top.id], top, cx + 50, y, 270, 340, 28, N); rr(c, cx + 115, y + 314, 140, 50, 25); c.fillStyle = '#FFB8B0'; c.fill(); c.lineWidth = 5; c.strokeStyle = N; c.stroke(); c.fillStyle = N; c.textAlign = 'center'; c.font = '900 28px ' + HD; c.fillText('本命', cx + 185, y + 349); }
+  if (top) { rr(c, cx + 60, y + 10, 270, 340, 28); c.fillStyle = '#FFEC6A'; c.fill(); photo(c, imgs[top.id], top, cx + 50, y, 270, 340, 28, '#17D1FF'); rr(c, cx + 115, y + 314, 140, 50, 25); c.fillStyle = '#FFEC6A'; c.fill(); c.lineWidth = 5; c.strokeStyle = '#17D1FF'; c.stroke(); c.fillStyle = N; c.textAlign = 'center'; c.font = '900 28px ' + HD; c.fillText('本命', cx + 185, y + 349); }
   c.textAlign = 'left';
-  const field = (lab, val, fy) => { c.fillStyle = '#6B76A8'; c.font = '500 24px ' + F; c.fillText(lab, cx + 360, fy); c.fillStyle = N; c.font = '900 42px ' + HD; c.fillText(val, cx + 360, fy + 50); };
+  const field = (lab, val, fy) => { c.fillStyle = '#3E9CC0'; c.font = '500 24px ' + F; c.fillText(lab, cx + 360, fy); c.fillStyle = N; c.font = '900 42px ' + HD; c.fillText(val, cx + 360, fy + 50); };
   field('姓名 / NAME', S.nick, y + 30); field('發照日 / DATE OF ISSUE', S.pAt ? dot(S.pAt) : '—', y + 140); field('入園身分 / TYPE', 'おひさま', y + 250);
-  if (S.pAt) { c.save(); c.translate(cx + cw - 130, y + 180); c.rotate(-0.24); c.strokeStyle = '#E2574C'; c.fillStyle = '#E2574C'; c.globalAlpha = 0.85; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, 96, 0, Math.PI * 2); c.stroke(); c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 84, 0, Math.PI * 2); c.stroke(); c.textAlign = 'center'; c.font = '900 24px ' + F; c.fillText('WELCOME', 0, -34); c.font = '900 46px ' + HD; c.fillText('入園', 0, 18); c.font = '700 22px ' + F; c.fillText(dot(S.pAt), 0, 52); c.restore(); }
+  if (S.pAt) { c.save(); c.translate(cx + cw - 130, y + 180); c.rotate(-0.24); c.strokeStyle = '#17B6E8'; c.fillStyle = '#17B6E8'; c.globalAlpha = 0.85; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, 96, 0, Math.PI * 2); c.stroke(); c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 84, 0, Math.PI * 2); c.stroke(); c.textAlign = 'center'; c.font = '900 24px ' + F; c.fillText('WELCOME', 0, -34); c.font = '900 46px ' + HD; c.fillText('入園', 0, 18); c.font = '700 22px ' + F; c.fillText(dot(S.pAt), 0, 52); c.restore(); }
   y += 400;
-  const sec = (t) => { c.fillStyle = '#6B76A8'; c.font = '900 28px ' + HD; c.textAlign = 'left'; c.fillText(t, cx + 50, y + 40); c.strokeStyle = '#D9DEF0'; c.lineWidth = 4; c.setLineDash([12, 10]); c.beginPath(); c.moveTo(cx + 230, y + 30); c.lineTo(cx + cw - 50, y + 30); c.stroke(); c.setLineDash([]); y += 70; };
+  const sec = (t) => { c.fillStyle = '#3E9CC0'; c.font = '900 28px ' + HD; c.textAlign = 'left'; c.fillText(t, cx + 50, y + 40); c.strokeStyle = '#BDEFFF'; c.lineWidth = 4; c.setLineDash([12, 10]); c.beginPath(); c.moveTo(cx + 230, y + 30); c.lineTo(cx + cw - 50, y + 30); c.stroke(); c.setLineDash([]); y += 70; };
   if (os.length) {
     sec('♥ 本命');
-    os.forEach((id) => { const m = byId[id], d = S.oshi.map[id]; photo(c, imgs[id], m, cx + 50, y + 4, 104, 104, 52, '#F28FB0'); c.fillStyle = N; c.textAlign = 'left'; c.font = '900 40px ' + HD; c.fillText(m.name, cx + 180, y + 52); c.fillStyle = '#6B76A8'; c.font = '500 26px ' + F; c.fillText(dot(d) + ' 起', cx + 180, y + 92); c.textAlign = 'right'; c.fillStyle = '#E2574C'; c.font = '900 64px ' + HD; c.fillText(days(d).toLocaleString(), cx + cw - 50, y + 66); c.fillStyle = '#6B76A8'; c.font = '500 24px ' + F; c.fillText('陪伴天數', cx + cw - 50, y + 100); y += 130; });
+    os.forEach((id) => { const m = byId[id], d = S.oshi.map[id]; photo(c, imgs[id], m, cx + 50, y + 4, 104, 104, 52, '#FFD83A'); c.fillStyle = N; c.textAlign = 'left'; c.font = '900 40px ' + HD; c.fillText(m.name, cx + 180, y + 52); c.fillStyle = '#5E7EA0'; c.font = '500 26px ' + F; c.fillText(dot(d) + ' 起', cx + 180, y + 92); c.textAlign = 'right'; c.fillStyle = '#0BA8DA'; c.font = '900 64px ' + HD; c.fillText(days(d).toLocaleString(), cx + cw - 50, y + 66); c.fillStyle = '#5E7EA0'; c.font = '500 24px ' + F; c.fillText('陪伴天數', cx + cw - 50, y + 100); y += 130; });
     y += 20;
   }
   if (ws.length) {
     sec('☀ 在意成員');
-    ws.forEach((id, i) => { const m = byId[id], col = i % 6, row = Math.floor(i / 6), x = cx + 50 + col * 150; photo(c, imgs[id], m, x + 12, y + row * 170, 110, 110, 55, '#5BBEE5'); c.fillStyle = N; c.textAlign = 'center'; c.font = '700 24px ' + F; c.fillText(m.name.length > 5 ? m.name.slice(0, 5) : m.name, x + 67, y + row * 170 + 146); });
+    ws.forEach((id, i) => { const m = byId[id], col = i % 6, row = Math.floor(i / 6), x = cx + 50 + col * 150; photo(c, imgs[id], m, x + 12, y + row * 170, 110, 110, 55, '#17D1FF'); c.fillStyle = N; c.textAlign = 'center'; c.font = '700 24px ' + F; c.fillText(m.name.length > 5 ? m.name.slice(0, 5) : m.name, x + 67, y + row * 170 + 146); });
     y += wRows * 170 + 20;
   }
-  c.fillStyle = '#F3EEDD'; c.fillRect(cx, cy + ch - 150, cw, 150); c.fillStyle = N; c.fillRect(cx, cy + ch - 150, cw, 5);
+  c.fillStyle = '#EAFAFF'; c.fillRect(cx, cy + ch - 150, cw, 150); c.fillStyle = '#17D1FF'; c.fillRect(cx, cy + ch - 150, cw, 5);
   const [m1, m2] = mrz(); c.fillStyle = '#2B3566'; c.textAlign = 'left'; c.font = '500 34px "Courier New",monospace'; c.fillText(m1, cx + 44, cy + ch - 88); c.fillText(m2, cx + 44, cy + ch - 36);
   c.restore();
-  rr(c, cx, cy, cw, ch, 44); c.lineWidth = 8; c.strokeStyle = N; c.stroke();
+  rr(c, cx, cy, cw, ch, 44); c.lineWidth = 8; c.strokeStyle = '#17D1FF'; c.stroke();
   cv.toBlob(async (blob) => {
     if (!blob) { toast('圖片製作失敗，請再試一次'); return; }
     const name = 'hinata-land-passport.png';
