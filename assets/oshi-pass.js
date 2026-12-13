@@ -163,9 +163,9 @@ async function saveImage() {
     rr(c, cx + 64, y + 12, 270, 340, 28); c.fillStyle = pc[1]; c.fill(); c.lineWidth = 2; c.strokeStyle = HAIR; c.stroke();
     photo(c, imgs[top.id], top, cx + 52, y, 270, 340, 28, pc[0]); rr(c, cx + 49, y - 3, 276, 346, 31); c.lineWidth = 2; c.strokeStyle = HAIR; c.stroke();
     // 左上角斜放的緞帶標籤
-    c.save(); c.translate(cx + 52 + 34, y + 34); c.rotate(-Math.PI / 4);
-    const rw = 190, rh = 50, rx = -rw / 2, ry = -rh / 2; c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + rw, ry); c.lineTo(rx + rw - 18, 0); c.lineTo(rx + rw, ry + rh); c.lineTo(rx, ry + rh); c.lineTo(rx + 18, 0); c.closePath(); c.fillStyle = YEL; c.fill(); c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = '#1FA4DB'; c.stroke();
-    c.fillStyle = N; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 28px ' + HD; c.fillText('本命', 0, 2); c.textBaseline = 'alphabetic'; c.restore();
+    c.save(); c.translate(cx + 52 + 40, y + 28); c.rotate(-25 * Math.PI / 180);
+    const rw = 176, rh = 44, rx = -rw / 2, ry = -rh / 2; c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + rw, ry); c.lineTo(rx + rw - 18, 0); c.lineTo(rx + rw, ry + rh); c.lineTo(rx, ry + rh); c.lineTo(rx + 18, 0); c.closePath(); c.fillStyle = YEL; c.fill(); c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = '#1FA4DB'; c.stroke();
+    c.fillStyle = N; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 23px ' + HD; c.fillText('本命', 0, 2); c.textBaseline = 'alphabetic'; c.restore();
   }
   c.textAlign = 'left';
   const field = (lab, val, fy) => { c.fillStyle = LAB; c.font = '500 24px ' + F; c.fillText(lab, cx + 362, fy); c.fillStyle = N; c.font = '900 42px ' + HD; c.fillText(val, cx + 362, fy + 50); };
