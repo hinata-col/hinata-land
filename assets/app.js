@@ -28,7 +28,7 @@ export const $ = (sel, root) => (root || document).querySelector(sel);
 
 // ── 狀態 ──────────────────────────────────────────
 export const S = {
-  ready: false, uid: '', isAnon: true, nick: DEFAULT_NICK,
+  ready: false, uid: '', isAnon: true, nick: DEFAULT_NICK, oshi: { map: {}, watch: {} }, pno: 0, pAt: '',
   seen: {}, favs: [], liked: {}, links: {}, notes: {}, lists: [], stats: {}, comments: {},
   eps: { R: [], H: [], M: [], C: [], B: [], K: [] }, byKey: {}, series: [], tagColor: {}, updated: ''
 };
@@ -79,6 +79,9 @@ async function loadUser() {
   S.seen = u.seen || {};
   S.favs = u.favs || [];
   S.notes = u.notes || {};
+  S.oshi = cleanOshi(u.oshi);
+  S.pno = typeof u.pno === 'number' ? u.pno : 0;
+  S.pAt = typeof u.pAt === 'string' ? u.pAt : '';
   const [mine, likes] = await Promise.all([fb.where('lists', 'owner', S.uid), fb.where('likes', 'uid', S.uid)]);
   S.lists = mine.sort((x, y) => (tsOf(x.at) - tsOf(y.at)));
   S.lists.forEach((l) => { if (l.nick === OLD_DEFAULT_NICK) { l.nick = DEFAULT_NICK; fb.update('lists/' + l.id, { nick: DEFAULT_NICK }).catch(() => {}); } });
@@ -115,6 +118,33 @@ export function init() {
 function showError(msg) { toast(msg, 6000); }
 
 const notReady = () => { if (S.ready) { return false; } toast('還在連線中，請稍等一下再按'); return true; };
+
+// ── 護照：本命與流水號 ─────────────────────────────
+// 保留號碼：一般遊客領護照時會跳過，由站長自己到 Firebase 後台指定給帳號
+export const RESERVED_NO = [1, 2, 122, 202, 215, 901, 910];
+export function cleanOshi(o) {
+  const out = { map: {}, watch: {} };
+  if (!o || typeof o !== 'object') { return out; }
+  Object.keys(o.map || {}).slice(0, 12).forEach((k) => { const d = o.map[k]; if (/^[a-z0-9_]+$/.test(k) && /^\d{4}-\d{2}-\d{2}$/.test(d)) { out.map[k] = d; } });
+  Object.keys(o.watch || {}).slice(0, 30).forEach((k) => { if (/^[a-z0-9_]+$/.test(k) && !out.map[k] && o.watch[k] === true) { out.watch[k] = true; } });
+  return out;
+}
+export async function saveOshi(o) {
+  if (notReady()) { return false; }
+  const v = cleanOshi(o);
+  try { await fb.update('users/' + S.uid, { oshi: v }); } catch (e) { console.error(e); toast('儲存沒有成功，請再試一次'); return false; }
+  S.oshi = v; emit(); return true;
+}
+export const todayStr = () => { const d = new Date(Date.now() + 8 * 3600e3); return d.toISOString().slice(0, 10); }; // 台灣日期
+let claiming = null;
+// 登入 Google 的人才發號；已經有號碼就不會再發
+export function claimPassport() {
+  if (!S.ready || S.isAnon || S.pno) { return Promise.resolve(S.pno); }
+  return claiming ||= fb.claimPassportNo(S.uid, RESERVED_NO, todayStr())
+    .then((n) => { S.pno = n; if (!S.pAt) { S.pAt = todayStr(); } emit(); return n; })
+    .catch((e) => { console.error(e); return 0; })
+    .finally(() => { claiming = null; });
+}
 
 // ── 看過 ──────────────────────────────────────────
 export async function setSeen(key, on) {
@@ -284,7 +314,7 @@ export async function setNick(n) {
   for (const l of S.lists) { await fb.update('lists/' + l.id, { nick: v }).catch(() => {}); }
 }
 export async function login() {
-  const before = { notes: Object.assign({}, S.notes), seen: Object.assign({}, S.seen), favs: S.favs.slice(), lists: S.lists.slice(), nick: S.nick };
+  const before = { notes: Object.assign({}, S.notes), seen: Object.assign({}, S.seen), favs: S.favs.slice(), lists: S.lists.slice(), nick: S.nick, oshi: S.oshi };
   let res;
   try { res = await fb.googleLogin(); } catch (e) {
     if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) { return false; }
@@ -302,11 +332,14 @@ export async function login() {
     for (const f of favAdd) { await fb.update('users/' + S.uid, { favs: fb.arrAdd(f) }); S.favs.push(f); }
     if (S.nick === DEFAULT_NICK && before.nick !== DEFAULT_NICK) { await setNick(before.nick); }
     for (const l of before.lists) { if (l.items.length) { await createList(l.name, l.items); } }
+    const hadOshi = (o) => Object.keys(o.map).length + Object.keys(o.watch).length > 0;
+    if (!hadOshi(S.oshi) && hadOshi(before.oshi)) { await fb.update('users/' + S.uid, { oshi: before.oshi }); S.oshi = before.oshi; }
   } else {
     S.isAnon = false;
     await loadLinks();
   }
   emit();
+  claimPassport();
   toast('登入成功，資料已經同步到你的帳號');
   return true;
 }

@@ -5,6 +5,7 @@ import {
   openLogin, openNick, openConfirmDelete, logout
 } from './app.js';
 import { fb } from './fb.js';
+import { initPassCard } from './oshi-pass.js';
 
 let active = '';
 try { active = localStorage.getItem('hl.active') || ''; } catch (e) {}
@@ -88,6 +89,7 @@ function renderAll() { renderSeen(); renderTabs(); renderEditor(); renderFavs();
 let nameTimer = null;
 async function main() {
   header('passport'); footer();
+  initPassCard();
   await dataReady();
   await init();
   if (!listById(active) && S.lists[0]) { setActive(S.lists[0].id); }

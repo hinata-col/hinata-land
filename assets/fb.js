@@ -6,7 +6,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, query, where,
-  getDocs, addDoc, writeBatch, increment, deleteField, serverTimestamp, arrayUnion, arrayRemove
+  getDocs, addDoc, writeBatch, increment, deleteField, serverTimestamp, arrayUnion, arrayRemove, runTransaction
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig } from './config.js';
 
@@ -65,6 +65,20 @@ export const fb = {
       else if (o.op === 'delete') { b.delete(ref(o.path)); }
     });
     return b.commit();
+  },
+  // 護照流水號：照領取順序發號，跳過保留號碼。回傳拿到的號碼（已經有就回傳原本的）
+  async claimPassportNo(uid, reserved, today) {
+    await auth.currentUser.getIdToken(true); // 剛登入 Google 時先更新身分，資料庫才認得是正式帳號
+    const cRef = ref('counters/passport'), uRef = ref('users/' + uid);
+    return runTransaction(db, async (t) => {
+      const [c, u] = await Promise.all([t.get(cRef), t.get(uRef)]);
+      if (u.exists() && typeof u.data().pno === 'number') { return u.data().pno; }
+      let n = (c.exists() ? c.data().n : 0) + 1;
+      while (reserved.indexOf(n) >= 0) { n += 1; }
+      t.set(cRef, { n: n });
+      if (u.exists()) { t.update(uRef, { pno: n, pAt: today }); } else { t.set(uRef, { pno: n, pAt: today }); }
+      return n;
+    });
   },
   inc: (n) => increment(n),
   delField: () => deleteField(),

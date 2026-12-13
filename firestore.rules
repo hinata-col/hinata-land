@@ -32,10 +32,48 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, delete: if signedIn() && me() == uid;
       allow create, update: if signedIn() && me() == uid
-        && request.resource.data.keys().hasOnly(['nick', 'seen', 'favs', 'notes', 'at'])
+        && request.resource.data.keys().hasOnly(['nick', 'seen', 'favs', 'notes', 'at', 'oshi', 'pno', 'pAt'])
         && request.resource.data.get('nick', '') is string
         && request.resource.data.get('nick', '').size() <= 16
-        && request.resource.data.get('favs', []).size() <= 500;
+        && request.resource.data.get('favs', []).size() <= 500
+        && oshiOk(request.resource.data.get('oshi', {}))
+        && pnoOk();
+    }
+    // 本命（最多 12 位，各有開始日期）和在意成員（最多 30 位）
+    function oshiOk(o) {
+      return o is map && o.keys().hasOnly(['map', 'watch'])
+        && o.get('map', {}) is map && o.get('map', {}).size() <= 12
+        && o.get('watch', {}) is map && o.get('watch', {}).size() <= 30;
+    }
+    // 護照號碼：自己不能改；只有第一次領號、而且跟發號計數器同時寫入時才能加上
+    function pnoOk() {
+      let before = resource == null ? null : resource.data.get('pno', null);
+      let after = request.resource.data.get('pno', null);
+      let at0 = resource == null ? null : resource.data.get('pAt', null);
+      let at1 = request.resource.data.get('pAt', null);
+      return (before == after && at0 == at1)
+        || (before == null && after is int && at1 is string && at1.size() == 10
+            && getAfter(/databases/$(database)/documents/counters/passport).data.n == after);
+    }
+
+    // 護照發號計數器：只有登入 Google 的人，在幫自己領號的同時才能加號（可以跳過保留號碼）
+    match /counters/passport {
+      allow get: if true;
+      allow create: if hasEmail()
+        && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 20
+        && claimedNo(request.resource.data.n);
+      allow update: if hasEmail()
+        && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n is int
+        && request.resource.data.n > resource.data.n && request.resource.data.n <= resource.data.n + 10
+        && claimedNo(request.resource.data.n);
+    }
+    function hasEmail() { return signedIn() && request.auth.token.get('email', '') != ''; }
+    function claimedNo(n) {
+      let u = /databases/$(database)/documents/users/$(me());
+      return getAfter(u).data.get('pno', 0) == n
+        && (!exists(u) || get(u).data.get('pno', null) == null);
     }
 
     // 清單
