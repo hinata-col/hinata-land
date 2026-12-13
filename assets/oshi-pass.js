@@ -115,7 +115,7 @@ function loadImg(src) {
   return new Promise((res) => {
     if (!src) { res(null); return; }
     const tryLoad = (u, next) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer'; i.onload = () => res(i); i.onerror = next; i.src = u; };
-    tryLoad(src, () => tryLoad('https://images.weserv.nl/?url=' + encodeURIComponent(src.replace(/^https?:\/\//, '')) + '&w=300&h=300&fit=cover&a=top', () => res(null)));
+    tryLoad(src, () => tryLoad('https://images.weserv.nl/?url=' + encodeURIComponent(src.replace(/^https?:\/\//, '')) + '&w=600', () => res(null)));
   });
 }
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
