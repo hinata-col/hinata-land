@@ -25,8 +25,8 @@ function mrz() {
 const pens = (m) => (m && m.pen && m.pen.length ? [m.pen[0], m.pen[1] || m.pen[0]] : null);
 const HAIR = 'rgba(31,42,90,.32)';
 const av = (m, cls, style) => '<span class="' + cls + '" data-i="' + esc(m.name.slice(0, 1)) + '"' + (style ? ' style="' + style + '"' : '') + '>' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</span>';
-const ring2 = (pc) => 'border-color:' + pc[0] + ';box-shadow:0 0 0 1px ' + HAIR + ',0 0 0 5px ' + pc[1] + ',0 0 0 6px ' + HAIR;
-const WAVE = '<svg class="idp-wave" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 C40 0 80 12 120 6 C160 0 200 12 240 6 C280 0 320 12 360 6 C380 3 392 4 400 6 V12 H0 Z" fill="#FFFFFF"/></svg>';
+const WAVE_B = 'M0 8 C110 34 250 -4 400 12 V30 H0 Z', WAVE_F = 'M0 17 C120 40 260 6 400 22 V30 H0 Z';
+const WAVE = '<svg class="idp-wave" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="' + WAVE_B + '" fill="#8FD3F2"/><path d="' + WAVE_F + '" fill="#FFFFFF"/></svg>';
 const SUN = '<svg class="idp-sun" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#F5A623" stroke-width="3.4" stroke-linecap="round"><path d="M20 2.5v5M20 32.5v5M2.5 20h5M32.5 20h5M7.6 7.6l3.5 3.5M28.9 28.9l3.5 3.5M7.6 32.4l3.5-3.5M28.9 11.1l3.5-3.5"/></g><circle cx="20" cy="20" r="8.8" fill="#FFD23F" stroke="#F5A623" stroke-width="2.4"/><circle cx="17.2" cy="17.2" r="2.4" fill="#FFF4C2"/></svg>';
 
 export function renderPassCard() {
@@ -45,7 +45,7 @@ export function renderPassCard() {
     + '<div><small>入園身分 / TYPE</small><b>おひさま</b></div></div>'
     + (S.pAt ? '<div class="idp-stamp" aria-hidden="true"><em>★ ★ ★</em><small>WELCOME</small><b>入園</b><span>' + dot(S.pAt) + '</span><em>★ ★ ★</em></div>' : '') + '</div>'
     + (empty ? '<p class="idp-empty">還沒有選本命和在意成員，按下面的「編輯本命」開始吧！</p>' : '')
-    + (os.length ? '<div class="idp-sec"><h4 class="hd">♥ 本命</h4>' + os.map((id) => { const m = byId[id], d = S.oshi.map[id]; const pc = pens(m); return '<div class="idp-osh">' + av(m, 'av', pc ? ring2(pc) : '') + '<div><div class="nm hd">' + esc(m.name) + '</div><div class="sn">' + dot(d) + ' 起</div></div><div class="dy"><b class="hd">' + days(d).toLocaleString() + '</b><small>陪伴天數</small></div></div>'; }).join('') + '</div>' : '')
+    + (os.length ? '<div class="idp-sec"><h4 class="hd">♥ 本命</h4>' + os.map((id) => { const m = byId[id], d = S.oshi.map[id]; return '<div class="idp-osh">' + av(m, 'av wi') + '<div><div class="nm hd">' + esc(m.name) + '</div><div class="sn">' + dot(d) + ' 起</div></div><div class="dy"><b class="hd">' + days(d).toLocaleString() + '</b><small>陪伴天數</small></div></div>'; }).join('') + '</div>' : '')
     + (ws.length ? '<div class="idp-sec"><h4 class="hd">☀ 在意成員</h4><div class="idp-w">' + ws.map((id) => { const m = byId[id]; return '<span>' + av(m, 'wi') + '<b>' + esc(m.name) + '</b></span>'; }).join('') + '</div></div>' : '')
     + '<div class="idp-mrz" aria-hidden="true">' + esc(m1) + '<br>' + esc(m2) + '</div></div></div>'
     + '<div class="idp-btns"><button type="button" class="btn" data-pp="edit">♥ 編輯本命</button><button type="button" class="btn ghost" data-pp="save"' + (empty ? ' disabled' : '') + '>📷 存成圖片</button></div>'
@@ -146,8 +146,9 @@ async function saveImage() {
   c.save(); notch(cx, cy, cw, ch, NR); c.clip();
   c.strokeStyle = 'rgba(124,200,236,.16)'; c.lineWidth = 2; for (let r = 26; r < 1500; r += 28) { c.beginPath(); c.arc(cx + cw * 0.88, cy + 330, r, 0, Math.PI * 2); c.stroke(); }
   // 標題列＋波浪
-  { const g = c.createLinearGradient(cx, 0, cx + cw, 0); g.addColorStop(0, '#BDE7F9'); g.addColorStop(1, '#DDF4FD'); c.fillStyle = g; } c.fillRect(cx, cy, cw, 200);
-  c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(cx, cy + 190); for (let i = 0; i <= 8; i++) { const x0 = cx + cw * i / 8, x1 = cx + cw * (i + 0.5) / 8, x2 = cx + cw * (i + 1) / 8; if (i < 8) { c.quadraticCurveTo(x1, cy + (i % 2 ? 204 : 176), x2, cy + 190); } } c.lineTo(cx + cw, cy + 230); c.lineTo(cx, cy + 230); c.closePath(); c.fill();
+  { const g = c.createLinearGradient(cx, 0, cx + cw, 0); g.addColorStop(0, '#BDE7F9'); g.addColorStop(1, '#DDF4FD'); c.fillStyle = g; } c.fillRect(cx, cy, cw, 240);
+  { const sx = cw / 400, sy = 2, oy = cy + 172, wv = (d, col) => { const n = d.match(/-?[\d.]+/g).map(Number); c.beginPath(); c.moveTo(cx + n[0] * sx, oy + n[1] * sy); c.bezierCurveTo(cx + n[2] * sx, oy + n[3] * sy, cx + n[4] * sx, oy + n[5] * sy, cx + n[6] * sx, oy + n[7] * sy); c.lineTo(cx + cw, cy + 260); c.lineTo(cx, cy + 260); c.closePath(); c.fillStyle = col; c.fill(); };
+    wv(WAVE_B, '#8FD3F2'); wv(WAVE_F, '#FFFFFF'); }
   c.strokeStyle = '#F5A623'; c.lineWidth = 8; c.lineCap = 'round'; for (let k = 0; k < 8; k++) { const an = k * Math.PI / 4; c.beginPath(); c.moveTo(cx + 80 + Math.cos(an) * 36, cy + 98 + Math.sin(an) * 36); c.lineTo(cx + 80 + Math.cos(an) * 50, cy + 98 + Math.sin(an) * 50); c.stroke(); }
   c.beginPath(); c.arc(cx + 80, cy + 98, 24, 0, Math.PI * 2); c.fillStyle = '#FFD23F'; c.fill(); c.lineWidth = 6; c.strokeStyle = '#F5A623'; c.stroke();
   c.beginPath(); c.arc(cx + 72, cy + 90, 6.5, 0, Math.PI * 2); c.fillStyle = '#FFF4C2'; c.fill();
@@ -162,7 +163,7 @@ async function saveImage() {
     rr(c, cx + 64, y + 12, 270, 340, 28); c.fillStyle = pc[1]; c.fill(); c.lineWidth = 2; c.strokeStyle = HAIR; c.stroke();
     photo(c, imgs[top.id], top, cx + 52, y, 270, 340, 28, pc[0]); rr(c, cx + 49, y - 3, 276, 346, 31); c.lineWidth = 2; c.strokeStyle = HAIR; c.stroke();
     // 擺正的緞帶標籤
-    const rx = cx + 117, ry = y + 314, rw = 140, rh = 50; c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + rw, ry); c.lineTo(rx + rw - 16, ry + rh / 2); c.lineTo(rx + rw, ry + rh); c.lineTo(rx, ry + rh); c.lineTo(rx + 16, ry + rh / 2); c.closePath(); c.fillStyle = YEL; c.fill(); c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = N; c.stroke();
+    const rx = cx + 117, ry = y + 314, rw = 140, rh = 50; c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + rw, ry); c.lineTo(rx + rw - 16, ry + rh / 2); c.lineTo(rx + rw, ry + rh); c.lineTo(rx, ry + rh); c.lineTo(rx + 16, ry + rh / 2); c.closePath(); c.fillStyle = YEL; c.fill(); c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = '#1FA4DB'; c.stroke();
     c.fillStyle = N; c.textAlign = 'center'; c.font = '900 28px ' + HD; c.fillText('本命', rx + rw / 2, ry + 35);
   }
   c.textAlign = 'left';
@@ -179,10 +180,9 @@ async function saveImage() {
   if (os.length) {
     sec('♥ 本命');
     os.forEach((id) => {
-      const m = byId[id], d = S.oshi.map[id], pc = pens(m);
-      const ocx = cx + 104, ocy = y + 56, ring = (r, w, col) => { c.beginPath(); c.arc(ocx, ocy, r, 0, Math.PI * 2); c.lineWidth = w; c.strokeStyle = col; c.stroke(); };
-      photo(c, imgs[id], m, cx + 52, y + 4, 104, 104, 52, pc ? pc[0] : YEL);
-      if (pc) { ring(62, 10, pc[1]); ring(56.5, 2, HAIR); ring(67.5, 2, HAIR); } else { ring(56, 2, HAIR); }
+      const m = byId[id], d = S.oshi.map[id];
+      c.beginPath(); c.arc(cx + 104, y + 56, 61, 0, Math.PI * 2); c.fillStyle = '#E2F4FC'; c.fill();
+      photo(c, imgs[id], m, cx + 52, y + 4, 104, 104, 52, '#8FD3F2');
       c.fillStyle = N; c.textAlign = 'left'; c.font = '900 40px ' + HD; c.fillText(m.name, cx + 182, y + 52); c.fillStyle = SUB; c.font = '500 26px ' + F; c.fillText(dot(d) + ' 起', cx + 182, y + 92);
       c.textAlign = 'right'; c.fillStyle = '#1FA4DB'; c.font = '900 64px ' + HD; c.fillText(days(d).toLocaleString(), cx + cw - 52, y + 66); c.fillStyle = SUB; c.font = '500 24px ' + F; c.fillText('陪伴天數', cx + cw - 52, y + 100);
       y += 144;
