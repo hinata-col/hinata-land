@@ -46,6 +46,13 @@ function parseCSV(text) {
   return rows;
 }
 
+// 應援色（ペンライトカラー）名稱 → 顏色；表格也可以直接填 #色碼
+export const PENLIGHT = {
+  'パステルブルー': '#8ED8F8', 'エメラルドグリーン': '#00BFA0', 'グリーン': '#3CC85A', 'パールグリーン': '#B8EBC0', 'ライトグリーン': '#A8E05A',
+  'イエロー': '#FFE135', 'オレンジ': '#FF9A2E', 'レッド': '#F2404A', 'ホワイト': '#FFFFFF', 'サクラピンク': '#FFB8D2',
+  'ピンク': '#FF5FA8', 'バイオレット': '#B266E8', 'パープル': '#7A45D6', 'ブルー': '#2F6BFF'
+};
+const penColor = (v) => { v = String(v || '').trim(); return PENLIGHT[v] || (/^#[0-9a-f]{6}$/i.test(v) ? v : ''); };
 const httpsOnly = u => (/^https:\/\//i.test(String(u).trim()) ? String(u).trim() : '');
 
 // 把 CSV 文字轉成成員資料；格式不對回傳 null
@@ -73,7 +80,8 @@ export function membersFromCSV(text) {
       dirPhoto: httpsOnly(get(r, '名鑑照片')) || photo,
       dirShow: get(r, '名鑑顯示') === '是',
       official: httpsOnly(get(r, '官網')), fc: httpsOnly(get(r, 'FC')), x: httpsOnly(get(r, 'X')),
-      instagram: httpsOnly(get(r, 'Instagram')), youtube: httpsOnly(get(r, 'YouTube')), tiktok: httpsOnly(get(r, 'TikTok'))
+      instagram: httpsOnly(get(r, 'Instagram')), youtube: httpsOnly(get(r, 'YouTube')), tiktok: httpsOnly(get(r, 'TikTok')),
+      pen: [penColor(get(r, '應援色1')), penColor(get(r, '應援色2'))].filter(Boolean)
     });
   }
   return list.length >= 10 ? list : null; // 少於 10 人多半是表格壞了，寧可用內建名單

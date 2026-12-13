@@ -446,7 +446,7 @@ body[data-area="K"] .arname{color:#FFE14D;-webkit-text-stroke:6px #2F5D3A;filter
 .idp-f{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
 .idp-f div{line-height:1.2}.idp-f small{display:block;font-size:10px;color:#3E9CC0;letter-spacing:.06em}
 .idp-f b{font-size:16px;word-break:break-all}
-.idp-stamp{position:absolute;right:14px;top:92px;width:74px;height:74px;border-radius:50%;border:3px double #17B6E8;color:#17B6E8;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-14deg);opacity:.85;font-weight:900;line-height:1.1;pointer-events:none;box-sizing:border-box}
+.idp-stamp{position:absolute;right:14px;top:92px;width:74px;height:74px;border-radius:50%;border:3px double #E2574C;color:#E2574C;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-14deg);opacity:.85;font-weight:900;line-height:1.1;pointer-events:none;box-sizing:border-box}
 .idp-stamp small{font-size:9px;letter-spacing:.12em}.idp-stamp b{font-size:15px}.idp-stamp span{font-size:9px}
 .idp-empty{position:relative;margin:10px 14px 4px;font-size:13px;color:#44507F}
 .idp-sec{position:relative;padding:8px 14px 4px}
