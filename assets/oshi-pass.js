@@ -39,7 +39,7 @@ export function renderPassCard() {
   box.innerHTML = '<div class="idp-o"><div class="idp"><div class="idp-bg"></div><div class="idp-gold"></div>'
     + '<div class="idp-hd">' + SUN + '<div><b class="hd">日向坂樂園 PASSPORT</b><br><small>HINATA LAND · パスポート</small></div>'
     + '<div class="idp-no"><small>護照號碼 No.</small>' + (S.pno ? '<b>' + noText() + '</b>' : (S.isAnon ? '<button type="button" class="idp-get" data-pp="login">登入後發號</button>' : '<b class="idp-wait">發號中…</b>')) + '</div>' + WAVE + '</div>'
-    + '<div class="idp-body"><div class="idp-ph"' + (pens(top) ? ' style="border-color:' + pens(top)[0] + ';box-shadow:0 0 0 1px ' + HAIR + ',4px 4px 0 ' + pens(top)[1] + ',4px 4px 0 1px ' + HAIR + '"' : '') + '>' + (top ? av(top, 'idp-img') + '<i class="idp-rb">本命</i>' : '<span class="idp-none">選一位<br>本命吧</span>') + '</div>'
+    + '<div class="idp-body"><div class="idp-ph"' + (pens(top) ? ' style="border-color:' + pens(top)[0] + ';box-shadow:0 0 0 1px ' + HAIR + ',4px 4px 0 ' + pens(top)[1] + ',4px 4px 0 1px ' + HAIR + '"' : '') + '>' + (top ? av(top, 'idp-img') : '<span class="idp-none">選一位<br>本命吧</span>') + '</div>'
     + '<div class="idp-f"><div><small>姓名 / NAME</small><b class="hd">' + esc(S.nick) + '</b></div>'
     + '<div><small>發照日 / DATE OF ISSUE</small><b>' + (S.pAt ? dot(S.pAt) : (S.isAnon ? '登入後發照' : '—')) + '</b></div>'
     + '<div><small>入園身分 / TYPE</small><b>おひさま</b></div></div>'
@@ -162,10 +162,6 @@ async function saveImage() {
     const pc = pens(top) || ['#8FD3F2', YEL];
     rr(c, cx + 64, y + 12, 270, 340, 28); c.fillStyle = pc[1]; c.fill(); c.lineWidth = 2; c.strokeStyle = HAIR; c.stroke();
     photo(c, imgs[top.id], top, cx + 52, y, 270, 340, 28, pc[0]); rr(c, cx + 49, y - 3, 276, 346, 31); c.lineWidth = 2; c.strokeStyle = HAIR; c.stroke();
-    // 左上角斜放的緞帶標籤
-    c.save(); c.translate(cx + 52 + 40, y + 28); c.rotate(-25 * Math.PI / 180);
-    const rw = 176, rh = 44, rx = -rw / 2, ry = -rh / 2; c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + rw, ry); c.lineTo(rx + rw - 18, 0); c.lineTo(rx + rw, ry + rh); c.lineTo(rx, ry + rh); c.lineTo(rx + 18, 0); c.closePath(); c.fillStyle = YEL; c.fill(); c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = '#1FA4DB'; c.stroke();
-    c.fillStyle = N; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 23px ' + HD; c.fillText('本命', 0, 2); c.textBaseline = 'alphabetic'; c.restore();
   }
   c.textAlign = 'left';
   const field = (lab, val, fy) => { c.fillStyle = LAB; c.font = '500 24px ' + F; c.fillText(lab, cx + 362, fy); c.fillStyle = N; c.font = '900 42px ' + HD; c.fillText(val, cx + 362, fy + 50); };
@@ -202,7 +198,7 @@ async function saveImage() {
     y += wRows * 190 + 20;
   }
   c.fillStyle = '#FFFFFF'; c.fillRect(cx, cy + ch - 160, cw, 160); c.fillStyle = SOFT; c.fillRect(cx, cy + ch - 160, cw, 5);
-  const [m1, m2] = mrz(); c.fillStyle = N; c.textAlign = 'left'; c.font = '700 34px "Courier New",monospace'; c.fillText(m1, cx + 52, cy + ch - 96); c.fillText(m2, cx + 52, cy + ch - 44);
+  const [m1, m2] = mrz(); c.fillStyle = '#2B3566'; c.textAlign = 'left'; c.font = '500 34px "Courier New",monospace'; c.fillText(m1, cx + 52, cy + ch - 96); c.fillText(m2, cx + 52, cy + ch - 44);
   c.restore();
   // 內側細金線＋外框線
   c.save(); notch(cx, cy, cw, ch, NR + 6); c.clip(); rr(c, cx + 18, cy + 18, cw - 36, ch - 36, 8); c.lineWidth = 3; c.strokeStyle = GOLD; c.stroke(); c.restore();
