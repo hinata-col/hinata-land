@@ -149,11 +149,11 @@ async function saveImage() {
   { const g = c.createLinearGradient(cx, 0, cx + cw, 0); g.addColorStop(0, '#BDE7F9'); g.addColorStop(1, '#DDF4FD'); c.fillStyle = g; } c.fillRect(cx, cy, cw, 240);
   { const sx = cw / 400, sy = 2, oy = cy + 172, wv = (d, col) => { const n = d.match(/-?[\d.]+/g).map(Number); c.beginPath(); c.moveTo(cx + n[0] * sx, oy + n[1] * sy); c.bezierCurveTo(cx + n[2] * sx, oy + n[3] * sy, cx + n[4] * sx, oy + n[5] * sy, cx + n[6] * sx, oy + n[7] * sy); c.lineTo(cx + cw, cy + 260); c.lineTo(cx, cy + 260); c.closePath(); c.fillStyle = col; c.fill(); };
     wv(WAVE_B, '#8FD3F2'); wv(WAVE_F, '#FFFFFF'); }
-  c.strokeStyle = '#F5A623'; c.lineWidth = 8; c.lineCap = 'round'; for (let k = 0; k < 8; k++) { const an = k * Math.PI / 4; c.beginPath(); c.moveTo(cx + 80 + Math.cos(an) * 36, cy + 98 + Math.sin(an) * 36); c.lineTo(cx + 80 + Math.cos(an) * 50, cy + 98 + Math.sin(an) * 50); c.stroke(); }
-  c.beginPath(); c.arc(cx + 80, cy + 98, 24, 0, Math.PI * 2); c.fillStyle = '#FFD23F'; c.fill(); c.lineWidth = 6; c.strokeStyle = '#F5A623'; c.stroke();
-  c.beginPath(); c.arc(cx + 72, cy + 90, 6.5, 0, Math.PI * 2); c.fillStyle = '#FFF4C2'; c.fill();
-  c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = N; c.font = '900 46px ' + HD; c.fillText('日向坂樂園 PASSPORT', cx + 150, cy + 96);
-  c.fillStyle = '#3D6E93'; c.font = '500 24px ' + F; c.fillText('HINATA LAND · パスポート', cx + 150, cy + 138);
+  c.strokeStyle = '#F5A623'; c.lineWidth = 6; c.lineCap = 'round'; for (let k = 0; k < 8; k++) { const an = k * Math.PI / 4; c.beginPath(); c.moveTo(cx + 80 + Math.cos(an) * 28, cy + 98 + Math.sin(an) * 28); c.lineTo(cx + 80 + Math.cos(an) * 38, cy + 98 + Math.sin(an) * 38); c.stroke(); }
+  c.beginPath(); c.arc(cx + 80, cy + 98, 18, 0, Math.PI * 2); c.fillStyle = '#FFD23F'; c.fill(); c.lineWidth = 5; c.strokeStyle = '#F5A623'; c.stroke();
+  c.beginPath(); c.arc(cx + 74, cy + 92, 5, 0, Math.PI * 2); c.fillStyle = '#FFF4C2'; c.fill();
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = N; c.font = '900 46px ' + HD; c.fillText('日向坂樂園 PASSPORT', cx + 140, cy + 96);
+  c.fillStyle = '#3D6E93'; c.font = '500 24px ' + F; c.fillText('HINATA LAND · パスポート', cx + 140, cy + 138);
   c.textAlign = 'right'; c.font = '500 24px ' + F; c.fillText('護照號碼 No.', cx + cw - 50, cy + 74);
   c.font = '700 48px "Courier New",monospace'; { const t = noText() || '------', tw = c.measureText(t).width; rr(c, cx + cw - 50 - tw - 56, cy + 92, tw + 56, 60, 30); c.fillStyle = YEL; c.fill(); c.fillStyle = N; c.fillText(t, cx + cw - 78, cy + 137); }
   let y = cy + 250;
