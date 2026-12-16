@@ -37,12 +37,15 @@
 <div id="hdr"></div>
 <style>
 .oh{max-width:760px;margin:0 auto}
-.oh input[type=text]{font-size:16px;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:2px solid #1F2A5A;background:#fff}
+.oh input[type=text],.ohpane input[type=text]{font-size:16px;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:2px solid #1F2A5A;background:#fff}
 .ohopt{padding:16px;margin-bottom:18px}
 .ohopts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .ohl{font-size:13px;font-weight:700;display:block;margin-bottom:4px}
 .ohbgs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.ohbgs .ohl{margin:0}
+.ohbgs .ohl{margin:0;flex-basis:100%}
+.ohlang{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.ohlang .ohl{margin:0 4px 0 0}
+.ohlang .btn{min-width:84px}
 .ohbgs button{width:40px;height:40px;padding:0;border-radius:50%;border:2.5px solid #1F2A5A;cursor:pointer}
 .ohbgs button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px #1F2A5A}
 #sheet{border-radius:22px;padding:18px 12px 12px;border:3px solid #1F2A5A;box-shadow:5px 5px 0 #1F2A5A}
@@ -50,7 +53,7 @@
 .ohgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ohcell{background:#fff;border-radius:14px;padding:8px 4px 10px;text-align:center;border:0;color:#23335a;display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:700;cursor:pointer;font-family:inherit}
 .ohlb{font-size:12px;color:#6b7a99;line-height:1.2;min-height:1.2em}
-.ohsq{width:62%;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(22px,6vw,34px);font-weight:900;background:#e9eef4;color:#23335a;background-size:cover;background-position:center}
+.ohsq{width:62%;aspect-ratio:1;display:grid;place-items:center;font-size:clamp(22px,6vw,34px);font-weight:900;background:#e9eef4;color:#23335a;background-size:cover;background-position:center 20%}
 .ohnm{font-size:clamp(12px,3.3vw,15px);font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .ohcell.empty .ohsq{color:#b3c0d0;font-size:24px}.ohcell.empty .ohnm{color:#b3c0d0}
 #by{text-align:center;font-size:13px;color:#6b7a99;margin-top:10px;font-weight:700}
@@ -67,9 +70,9 @@
 .ohgen{font-size:13px;font-weight:900;margin:14px 0 6px}
 .ohchips{display:flex;flex-wrap:wrap;gap:6px}
 .ohchips button{min-height:40px;padding:0 12px;font-size:15px;font-weight:700;background:#dcefff;color:#1F2A5A;border:2px solid #1F2A5A;border-radius:999px;cursor:pointer;font-family:inherit}
-.ohchips button.og{background:#fff0bf}
 .ohchips button[aria-pressed=true]{background:#1F2A5A;color:#fff}
 .ohdone{width:100%;margin-top:16px}
+#offb[hidden]{display:none}
 #out img{width:100%;border-radius:12px;display:block;border:2px solid #1F2A5A}
 #out p{text-align:center;font-weight:700;margin:12px 0}
 @media (max-width:600px){.ohopts{grid-template-columns:minmax(0,1fr)}}
@@ -85,19 +88,19 @@
 <div><label class="ohl" for="t">表格標題</label><input type="text" id="t" maxlength="20"></div>
 <div><label class="ohl" for="n">你的名字（可留空）</label><input type="text" id="n" maxlength="20"></div>
 </div>
-<div class="ohbgs" id="lang"></div>
+<div class="ohlang" id="lang"></div>
 <div class="ohbgs" id="bgs"></div>
 </div>
 <div id="sheet"><h2 id="ttl"></h2><div class="ohgrid" id="grid"></div><div id="by"></div></div>
 <div class="ohacts"><button type="button" class="btn pri big" id="make">產生圖片</button><button type="button" class="btn big" id="reset">全部重設</button></div>
-<p class="ohnote">照片只存在你自己的手機或電腦裡，不會上傳到任何地方。藍色方塊是現役成員，黃色方塊是畢業成員。名單裡找不到的人，可以在「自己輸入名字」直接打。</p>
+<p class="ohnote">照片只存在你自己的手機或電腦裡，不會上傳到任何地方。選好成員後按「用公式照」就能換成官方照片，也可以從裝置選自己的照片。名單裡找不到的人，可以在「自己輸入名字」直接打。</p>
 </div>
 </section>
 <div class="ohov" id="ed"><div class="ohpane">
 <h3 class="hd" id="edT">編輯格子</h3>
 <label class="ohl" for="edL">格子標題</label><input type="text" id="edL" maxlength="14">
 <label class="ohl" for="edC">自己輸入名字（名單裡沒有的人）</label><input type="text" id="edC" maxlength="12">
-<div class="ohrow"><button type="button" class="btn" id="ph">從裝置選照片</button><button type="button" class="btn" id="noph">拿掉照片</button><button type="button" class="btn ghost" id="clr">清空這格</button></div>
+<div class="ohrow"><button type="button" class="btn" id="offb" hidden>用公式照</button><button type="button" class="btn" id="ph">從裝置選照片</button><button type="button" class="btn" id="noph">拿掉照片</button><button type="button" class="btn ghost" id="clr">清空這格</button></div>
 <input type="file" id="file" accept="image/*" hidden>
 <div class="ohflt" id="flt"></div>
 <div id="list"></div>
@@ -108,7 +111,8 @@
 <footer id="ftr"></footer>
 </div>
 <script type="module" src="/assets/simple.js"></script>
-<script>
+<script type="module">
+import { loadMemberSheet, genLabel } from '/assets/members-sheet.js';
 {
 const G=[
 ['一期生',[['井口眞緒',1],['潮紗理菜',1],['影山優佳',1],['加藤史帆',1],['齊藤京子',1],['佐々木久美',1],['佐々木美玲',1],['高瀬愛奈',1],['高本彩花',1],['東村芽依',1],['柿崎芽実',1],['長濱ねる',1]]],
@@ -117,7 +121,7 @@ const G=[
 ['四期生',[['石塚瑶季',0],['岸帆夏',0],['小西夏菜実',0],['清水理央',0],['正源司陽子',0],['竹内希来里',0],['平尾帆夏',0],['平岡海月',0],['藤嶌果歩',0],['宮地すみれ',0],['山下葉留花',0],['渡辺莉奈',0]]],
 ['五期生',[['大田美月',0],['大野愛実',0],['片山紗希',0],['蔵盛妃那乃',0],['坂井新奈',0],['佐藤優羽',0],['下田衣珠季',0],['高井俐香',0],['鶴崎仁香',0],['松尾桜',0]]]
 ];
-const OG={};G.forEach(g=>g[1].forEach(m=>OG[m[0]]=m[1]));
+let GRP=G;const OG={},PH={};G.forEach(g=>g[1].forEach(m=>OG[m[0]]=m[1]));
 const LB=['本命','最早注意到的','最喜歡的長相','最喜歡的聲音','最喜歡的舞蹈','最喜歡的笑容','最喜歡的私服','反差最大的','最有趣的','最想守護的','最想依靠的','最近在意的'];
 const LBJ=['本命','最初に気になった','顔が好み','声が好き','ダンスが好き','笑顔が好き','私服が好き','ギャップがすごい','いちばん面白い','守りたい','頼りたい','最近気になる'];
 const BG=['#dcebfb','#bfe3f5','#fde0ea','#fff1c4','#dff3e4','#e8e0f7'];
@@ -127,8 +131,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fresh=()=>({title:'日向坂46の推し表',name:'',bg:0,cells:LB.map(l=>({label:l,name:'',og:0,photo:''}))});
 let S=fresh();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.cells&&v.cells.length===12){S=v;if(S.title==='日向坂46 推し表')S.title='日向坂46の推し表'}}catch(e){}
+if(!(S.bg>=0&&S.bg<BG.length))S.bg=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{localStorage.setItem(KEY,JSON.stringify({...S,cells:S.cells.map(c=>({...c,photo:''}))}))}catch(e2){}}};
 let cur=0,filt='all';
+const srcOf=c=>c.photo||(c.off&&PH[c.name])||'';
+function syncOff(){const c=S.cells[cur],b=$('offb');b.hidden=!PH[c.name]||!!c.photo;b.textContent=c.off?'不用公式照':'用公式照';b.setAttribute('aria-pressed',c.off?'true':'false')}
 
 function render(){
  $('lang').innerHTML='<span class="ohl">格子標題</span>'+[['zh','中文'],['ja','日本語']].map(l=>`<button type="button" class="btn" data-l="${l[0]}" aria-pressed="${(S.lang||'zh')===l[0]}">${l[1]}</button>`).join('');
@@ -138,14 +145,15 @@ function render(){
  $('sheet').style.background=BG[S.bg];
  $('bgs').innerHTML='<span class="ohl">背景色</span>'+BG.map((c,i)=>`<button type="button" style="background:${c}" aria-label="背景色${i+1}" aria-pressed="${i===S.bg}" data-i="${i}"></button>`).join('');
  $('grid').innerHTML=S.cells.map((c,i)=>{
-  const col=c.og?YEL:BLUE;
-  const sq=c.photo?`style="background-image:url(${c.photo})"`:c.name?`style="background:${col}"`:'';
-  return `<button type="button" class="ohcell${c.name?'':' empty'}" data-i="${i}" aria-label="編輯 ${esc(c.label)}"><span class="ohlb">${esc(c.label)}</span><span class="ohsq" ${sq}>${c.photo?'':c.name?esc([...c.name][0]):'＋'}</span><span class="ohnm">${c.name?esc(c.name):'點我選人'}</span></button>`}).join('');
+  const col=BLUE;
+  const ps=srcOf(c);
+  const sq=ps?`style="background-image:url(&quot;${esc(ps)}&quot;)"`:c.name?`style="background:${col}"`:'';
+  return `<button type="button" class="ohcell${c.name?'':' empty'}" data-i="${i}" aria-label="編輯 ${esc(c.label)}"><span class="ohlb">${esc(c.label)}</span><span class="ohsq" ${sq}>${ps?'':c.name?esc([...c.name][0]):'＋'}</span><span class="ohnm">${c.name?esc(c.name):'點我選人'}</span></button>`}).join('');
 }
 function list(){
- const c=S.cells[cur];
+ const c=S.cells[cur];syncOff();
  $('flt').innerHTML=[['all','全部'],['now','現役'],['og','畢業']].map(f=>`<button type="button" class="btn" data-f="${f[0]}" aria-pressed="${filt===f[0]}">${f[1]}</button>`).join('');
- $('list').innerHTML=G.map(g=>{
+ $('list').innerHTML=GRP.map(g=>{
   const ms=g[1].filter(m=>filt==='all'||(filt==='og')===!!m[1]);
   if(!ms.length)return'';
   return `<div class="ohgen">${g[0]}</div><div class="ohchips">${ms.map(m=>`<button type="button" class="${m[1]?'og':''}" data-m="${esc(m[0])}" aria-pressed="${c.name===m[0]}">${esc(m[0])}</button>`).join('')}</div>`}).join('');
@@ -158,23 +166,26 @@ $('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('bgs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.bg=+b.dataset.i;save();render()});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.ohcell');if(b)openEd(+b.dataset.i)});
 $('edL').addEventListener('input',e=>{S.cells[cur].label=e.target.value;save();render()});
-$('edC').addEventListener('input',e=>{const v=e.target.value.trim();S.cells[cur].name=v;S.cells[cur].og=0;save();render();list()});
+$('edC').addEventListener('input',e=>{const v=e.target.value.trim();S.cells[cur].name=v;S.cells[cur].og=0;S.cells[cur].off=false;save();render();list()});
 $('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;list()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m,c=S.cells[cur];
- if(c.name===m){c.name='';c.og=0}else{c.name=m;c.og=OG[m]}$('edC').value='';save();render();list()});
+ if(c.name===m){c.name='';c.og=0;c.off=false}else{c.name=m;c.og=OG[m];c.off=false}$('edC').value='';save();render();list()});
 $('ph').addEventListener('click',()=>$('file').click());
 $('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),cv=document.createElement('canvas');cv.width=cv.height=480;
-  cv.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,480,480);S.cells[cur].photo=cv.toDataURL('image/jpeg',.85);save();render()};im.src=r.result};
+  cv.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,480,480);S.cells[cur].photo=cv.toDataURL('image/jpeg',.85);save();render();syncOff()};im.src=r.result};
  r.readAsDataURL(f);e.target.value=''});
-$('noph').addEventListener('click',()=>{S.cells[cur].photo='';save();render()});
-$('clr').addEventListener('click',()=>{const c=S.cells[cur];c.name='';c.og=0;c.photo='';$('edC').value='';save();render();list()});
+$('noph').addEventListener('click',()=>{const c=S.cells[cur];c.photo='';c.off=false;save();render();syncOff()});
+$('offb').addEventListener('click',()=>{const c=S.cells[cur];c.off=!c.off;save();render();syncOff()});
+$('clr').addEventListener('click',()=>{const c=S.cells[cur];c.name='';c.og=0;c.photo='';c.off=false;$('edC').value='';save();render();list()});
 $('ok').addEventListener('click',()=>$('ed').classList.remove('on'));
 $('ed').addEventListener('click',e=>{if(e.target.id==='ed')$('ed').classList.remove('on')});
 $('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){S=fresh();save();render();b.textContent='全部重設';delete b.dataset.c}else{b.dataset.c=1;b.textContent='再按一次確定重設';setTimeout(()=>{if(b.dataset.c){delete b.dataset.c;b.textContent='全部重設'}},3000)}});
 $('cl').addEventListener('click',()=>$('out').classList.remove('on'));
 
-const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+const loadImg=src=>new Promise(res=>{if(!src){res(null);return}
+ const t=(u,next)=>{const i=new Image();if(!u.startsWith('data:')){i.crossOrigin='anonymous';i.referrerPolicy='no-referrer'}i.onload=()=>res(i);i.onerror=next;i.src=u};
+ t(src,()=>src.startsWith('data:')?res(null):t('https://images.weserv.nl/?url='+encodeURIComponent(src.replace(/^https?:\/\//,''))+'&w=600',()=>res(null)))});
 function rr(x,y,w,h,r,ctx){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function fit(ctx,t,max,size,w){let s=size;do{ctx.font=`${w} ${s}px "Noto Sans TC",sans-serif`;s-=2}while(ctx.measureText(t).width>max&&s>14)}
 $('make').addEventListener('click',async()=>{
@@ -185,23 +196,27 @@ $('make').addEventListener('click',async()=>{
  x.fillStyle=BG[S.bg];x.fillRect(0,0,W,H);
  x.fillStyle='rgba(255,255,255,.45)';for(let yy=20;yy<H;yy+=48)for(let xx=(yy/48%2)*24+20;xx<W;xx+=48){x.beginPath();x.arc(xx,yy,3,0,7);x.fill()}
  x.fillStyle='#23335a';x.textAlign='center';x.textBaseline='middle';fit(x,S.title,W-2*P,76,900);x.fillText(S.title,W/2,92);
- const imgs=await Promise.all(S.cells.map(c=>c.photo?loadImg(c.photo):null));
+ const imgs=await Promise.all(S.cells.map(c=>loadImg(srcOf(c))));
  S.cells.forEach((c,i)=>{
   const cx=P+(i%3)*(cw+gap),cy=top+Math.floor(i/3)*(ch+gap);
   x.fillStyle='#fff';rr(cx,cy,cw,ch,26,x);x.fill();
   x.fillStyle='#6b7a99';fit(x,c.label,cw-24,28,700);x.fillText(c.label,cx+cw/2,cy+34);
   const s=150,sx=cx+(cw-s)/2,sy=cy+60;
-  if(imgs[i])x.drawImage(imgs[i],sx,sy,s,s);
-  else{x.fillStyle=c.name?(c.og?YEL:BLUE):'#eef2f6';x.fillRect(sx,sy,s,s);
+  if(imgs[i]){const im=imgs[i],k=Math.max(s/im.width,s/im.height),iw=im.width*k,ih=im.height*k;x.save();x.beginPath();x.rect(sx,sy,s,s);x.clip();x.drawImage(im,sx+(s-iw)/2,sy+(s-ih)*0.2,iw,ih);x.restore()}
+  else{x.fillStyle=c.name?BLUE:'#eef2f6';x.fillRect(sx,sy,s,s);
    if(c.name){x.fillStyle='#23335a';x.font='900 80px "Noto Sans TC",sans-serif';x.fillText([...c.name][0],sx+s/2,sy+s/2+4)}}
   x.fillStyle='#23335a';fit(x,c.name||'',cw-20,36,900);x.fillText(c.name||'',cx+cw/2,cy+ch-38);
  });
  const fy=top+4*ch+3*gap;
  if(S.name){x.fillStyle='#23335a';fit(x,'by '+S.name,W-2*P,32,700);x.fillText('by '+S.name,W/2,fy+40)}
  x.fillStyle='#6b7a99';x.font='500 22px "Noto Sans TC",sans-serif';x.fillText('日向坂46の推し表',W/2,H-30);
- $('img').src=cv.toDataURL('image/png');$('out').classList.add('on');b.textContent='產生圖片';
+ try{$('img').src=cv.toDataURL('image/png');$('out').classList.add('on')}catch(e){b.textContent='照片讀不到，請拿掉公式照再試一次';setTimeout(()=>b.textContent='產生圖片',3000);return}b.textContent='產生圖片';
 });
 render();
+loadMemberSheet().then(list=>{if(!list)return;const by={};
+ list.forEach(m=>{(by[m.gen]=by[m.gen]||[]).push([m.name,m.graduated?1:0]);OG[m.name]=m.graduated?1:0;if(m.photo)PH[m.name]=m.photo});
+ GRP=Object.keys(by).map(Number).sort((a,b)=>a-b).map(g=>[genLabel(g),by[g]]);
+ S.cells.forEach(c=>{if(c.name&&OG[c.name]!==undefined)c.og=OG[c.name]});render();if($('ed').classList.contains('on'))list()}).catch(()=>{});
 }
 </script>
 </body>
