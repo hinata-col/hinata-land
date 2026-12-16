@@ -76,7 +76,7 @@
 </style>
 <section class="wrap ptop">
 <h1 class="hd ptitle">日向坂46の推し表</h1>
-<p class="plead">點格子就能換成員、改標題或放照片，現役和畢業成員都能選。填好按「產生圖片」，長按就能存下來分享。</p>
+<p class="plead">點格子就能換成員、改標題或放照片，現役和畢業成員都能選。要發推特的話，格子標題可以切換成日文。填好按「產生圖片」，長按就能存下來分享。</p>
 </section>
 <section class="wrap" style="padding-top:16px;padding-bottom:72px">
 <div class="oh">
@@ -85,6 +85,7 @@
 <div><label class="ohl" for="t">表格標題</label><input type="text" id="t" maxlength="20"></div>
 <div><label class="ohl" for="n">你的名字（可留空）</label><input type="text" id="n" maxlength="20"></div>
 </div>
+<div class="ohbgs" id="lang"></div>
 <div class="ohbgs" id="bgs"></div>
 </div>
 <div id="sheet"><h2 id="ttl"></h2><div class="ohgrid" id="grid"></div><div id="by"></div></div>
@@ -118,6 +119,7 @@ const G=[
 ];
 const OG={};G.forEach(g=>g[1].forEach(m=>OG[m[0]]=m[1]));
 const LB=['本命','最早注意到的','最喜歡的長相','最喜歡的聲音','最喜歡的舞蹈','最喜歡的笑容','最喜歡的私服','反差最大的','最有趣的','最想守護的','最想依靠的','最近在意的'];
+const LBJ=['本命','最初に気になった','顔が好み','声が好き','ダンスが好き','笑顔が好き','私服が好き','ギャップがすごい','いちばん面白い','守りたい','頼りたい','最近気になる'];
 const BG=['#dcebfb','#bfe3f5','#fde0ea','#fff1c4','#dff3e4','#e8e0f7'];
 const BLUE='#a9d3f2',YEL='#f8de8c',KEY='hnz-oshihyo-v1';
 const $=id=>document.getElementById(id);
@@ -129,6 +131,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{loc
 let cur=0,filt='all';
 
 function render(){
+ $('lang').innerHTML='<span class="ohl">格子標題</span>'+[['zh','中文'],['ja','日本語']].map(l=>`<button type="button" class="btn" data-l="${l[0]}" aria-pressed="${(S.lang||'zh')===l[0]}">${l[1]}</button>`).join('');
  $('t').value=S.title;$('n').value=S.name;
  $('ttl').textContent=S.title;
  $('by').textContent=S.name?('by '+S.name):'';
@@ -151,6 +154,7 @@ function openEd(i){cur=i;const c=S.cells[i];$('edT').textContent='編輯第 '+(i
 
 $('t').addEventListener('input',e=>{S.title=e.target.value;$('ttl').textContent=S.title;save()});
 $('n').addEventListener('input',e=>{S.name=e.target.value;$('by').textContent=S.name?('by '+S.name):'';save()});
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const L=b.dataset.l;S.lang=L;S.cells.forEach((c,i)=>{if(c.label===LB[i]||c.label===LBJ[i]||!c.label)c.label=(L==='ja'?LBJ:LB)[i]});save();render()});
 $('bgs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.bg=+b.dataset.i;save();render()});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.ohcell');if(b)openEd(+b.dataset.i)});
 $('edL').addEventListener('input',e=>{S.cells[cur].label=e.target.value;save();render()});
