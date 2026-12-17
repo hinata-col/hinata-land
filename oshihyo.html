@@ -158,8 +158,8 @@ const G=[
 ];
 let GRP=G;const OG={},PH={};G.forEach(g=>g[1].forEach(m=>OG[m[0]]=m[1]));
 const KT={
- classic:{name:'經典 12 格',zh:['本命','最早注意到的','最喜歡的長相','最喜歡的聲音','最喜歡的舞蹈','最喜歡的笑容','最喜歡的私服','反差最大的','最有趣的','最想守護的','最想依靠的','最近在意的'],ja:['本命','最初に気になった','顔が好み','声が好き','ダンスが好き','笑顔が好き','私服が好き','ギャップがすごい','いちばん面白い','守りたい','頼りたい','最近気になる']},
- rel:{name:'關係 9 格',zh:['想讓她當姊姊','想讓她當妹妹','想跟她當朋友','如果同班','如果要交往','如果是上司','如果要當室友','如果要一起去旅行','想找她商量事情'],ja:['姉にしたい','妹にしたい','友達になりたい','同じクラスなら','付き合うなら','上司なら','ルームシェアするなら','旅行に行くなら','相談したい']}
+ classic:{name:'經典 12 格',title:'日向坂46の推し表',zh:['本命','最早注意到的','最喜歡的長相','最喜歡的聲音','最喜歡的舞蹈','最喜歡的笑容','最喜歡的私服','反差最大的','最有趣的','最想守護的','最想依靠的','最近在意的'],ja:['本命','最初に気になった','顔が好み','声が好き','ダンスが好き','笑顔が好き','私服が好き','ギャップがすごい','いちばん面白い','守りたい','頼りたい','最近気になる']},
+ rel:{name:'關係 9 格',title:'もしも日向坂46なら',zh:['想讓她當姊姊','想讓她當妹妹','想跟她當朋友','如果同班','如果要交往','如果是上司','如果要當室友','如果要一起去旅行','想找她商量事情'],ja:['姉にしたい','妹にしたい','友達になりたい','同じクラスなら','付き合うなら','上司なら','ルームシェアするなら','旅行に行くなら','相談したい']}
 };
 const MAXC=15,MAXK=30,DEFT='日向坂46の推し表';
 const BG=['#dcebfb','#bfe3f5','#fde0ea','#fff1c4','#dff3e4','#e8e0f7'];
@@ -181,7 +181,8 @@ if(!(S.bg>=0&&S.bg<BG.length))S.bg=0;
 const cust=()=>S.kata.startsWith('c:')?S.customs.find(c=>'c:'+c.id===S.kata):null;
 if(S.kata.startsWith('c:')&&!cust())S.kata='classic';
 const C=()=>{const c=cust();return c?c.cells:(S.sets[S.kata]||S.sets.classic)};
-const T=()=>{const c=cust();return c?(c.title||DEFT):(S.title||DEFT)};
+if(!S.titles){S.titles={};if(S.title&&S.title!==DEFT)S.titles.classic=S.title}
+const T=()=>{const c=cust();return c?(c.title||DEFT):(S.titles[S.kata]||KT[S.kata].title)};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{const t=JSON.parse(JSON.stringify(S));[...Object.values(t.sets),...t.customs.map(c=>c.cells)].forEach(a=>a.forEach(c=>c.photo=''));localStorage.setItem(KEY,JSON.stringify(t))}catch(e2){}}};
 
 /* 版型連結：與原網站 ?kata= 相同格式（"1" + base64url(標題\n格子1\n格子2…)） */
@@ -272,7 +273,7 @@ $('kbsh').addEventListener('click',()=>{const c=applyDraft();shareLink([c.title|
 $('kbx').addEventListener('click',()=>{draft=null;keepDraft();drawEditor();render()});
 $('share').addEventListener('click',()=>shareLink([T(),...C().map(c=>c.label)]));
 
-$('t').addEventListener('input',e=>{const c=cust();if(c)c.title=e.target.value;else S.title=e.target.value;if(!draft)$('ttl').textContent=T();save()});
+$('t').addEventListener('input',e=>{const c=cust();if(c)c.title=e.target.value;else S.titles[S.kata]=e.target.value;if(!draft)$('ttl').textContent=T();save()});
 $('n').addEventListener('input',e=>{S.name=e.target.value;$('by').textContent=S.name?('by '+S.name):'';save()});
 $('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||cust())return;const L=b.dataset.l;S.lang=L;
  Object.keys(KT).forEach(k=>(S.sets[k]||[]).forEach((c,i)=>{const t=KT[k];if(c.label===t.zh[i]||c.label===t.ja[i]||!c.label)c.label=(L==='ja'?t.ja:t.zh)[i]}));save();render()});
