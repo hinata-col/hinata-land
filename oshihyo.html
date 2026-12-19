@@ -305,7 +305,7 @@ function fit(ctx,t,max,size,w){let s=size;do{ctx.font=`${w} ${s}px "Noto Sans TC
 $('make').addEventListener('click',async()=>{
  const b=$('make');b.textContent='產生中…';const cells=C(),n=cells.length,rows=Math.max(1,Math.ceil(n/3));
  try{await Promise.all(['500','700','900'].map(w=>document.fonts.load(`${w} 40px "Noto Sans TC"`,T()+cells.map(c=>c.label+c.name).join(''))))}catch(e){}
- const W=1080,P=40,top=170,cw=(W-P*2-2*20)/3,ch=280,gap=20,H=top+rows*ch+(rows-1)*gap+(S.name?110:80);
+ const W=1080,P=40,top=170,cw=(W-P*2-2*20)/3,ch=280,gap=20,H=top+rows*ch+(rows-1)*gap+(S.name?140:110);
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  x.fillStyle=BG[S.bg];x.fillRect(0,0,W,H);
  x.fillStyle='rgba(255,255,255,.45)';for(let yy=20;yy<H;yy+=48)for(let xx=(Math.round(yy/48)%2)*24+20;xx<W;xx+=48){x.beginPath();x.arc(xx,yy,3,0,7);x.fill()}
@@ -324,7 +324,12 @@ $('make').addEventListener('click',async()=>{
  });
  const fy=top+rows*ch+(rows-1)*gap;
  if(S.name){x.fillStyle='#23335a';fit(x,'by '+S.name,W-2*P,32,700);x.fillText('by '+S.name,W/2,fy+40)}
- x.fillStyle='#6b7a99';x.font='500 22px "Noto Sans TC",sans-serif';x.fillText('日向坂46の推し表',W/2,H-30);
+ {const t1='日向坂46の推し表',t2='hinata-land.pages.dev/oshihyo',cy=H-44;
+  x.font='700 24px "Noto Sans TC",sans-serif';const w1=x.measureText(t1).width;x.font='700 26px "Noto Sans TC",sans-serif';const w2=x.measureText(t2).width;
+  const pw=w1+w2+34,px=(W-pw)/2-28;
+  x.textAlign='left';x.fillStyle='#6b7a99';x.font='700 24px "Noto Sans TC",sans-serif';x.fillText(t1,px+28,cy);
+  x.fillStyle='#c3cddc';x.fillRect(px+28+w1+16,cy-14,2,28);
+  x.fillStyle='#23335a';x.font='700 26px "Noto Sans TC",sans-serif';x.fillText(t2,px+28+w1+34,cy);x.textAlign='center'}
  try{$('img').src=cv.toDataURL('image/png');$('out').classList.add('on')}catch(e){b.textContent='照片讀不到，請拿掉公式照再試一次';setTimeout(()=>b.textContent='產生圖片',3000);return}b.textContent='產生圖片';
 });
 render();drawEditor();
